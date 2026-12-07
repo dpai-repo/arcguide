@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ArcGuide — a shop-floor welding field manual: MIG, TIG, Stick and Flux-Cored baselines, a live arc sandbox, parameter calculator, joint and position diagrams, defect clinic and safety references.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22ArcGuide%20%E2%80%94%20Welding%20Field%20Manual%22%2C%20%22short_name%22%3A%20%22ArcGuide%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22scope%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230b0d10%22%2C%20%22theme_color%22%3A%20%22%230b0d10%22%2C%20%22description%22%3A%20%22Offline-capable%20single-file%20welding%20field%20manual.%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%253E%253Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%25230b0d10%27%2F%253E%253Cpath%20d%3D%27M16%205l2.6%206.4L25%2014l-6.4%202.6L16%2023l-2.6-6.4L7%2014l6.4-2.6z%27%20fill%3D%27%2523ffc857%27%2F%253E%253C%2Fsvg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image%2Fsvg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Cpath d='M16 5l2.6 6.4L25 14l-6.4 2.6L16 23l-2.6-6.4L7 14l6.4-2.6z' fill='%23ffc857'/%3E%3Ccircle cx='16' cy='14' r='2.4' fill='%23fff'/%3E%3C/svg%3E">
+<title>ArcGuide — The Welding Field Manual</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/chakra-petch@5/700.css">
+<style>
+:root{
+  color-scheme:dark;
+  --bg0:#0b0d10; --bg1:#111419; --surface:#161a21; --surface2:#1c222b; --overlay:#20272f;
+  --line:#2a323e; --line2:#39434f;
+  --text:#eaf0f7; --steel:#94a2b4; --dim:#8b98a8; --dim-line:#6d7a8a;   /* AG-006: 5.94:1 on surface */
+  --molten:#ff6b1a; --ember:#ff9e3d; --gold:#ffc857;
+  --arc:#4fc3ff; --arc2:#9be2ff;
+  --success:#5ede7c; --warning:#ffb020; --danger:#ff4d4d; --info:#4fc3ff;
+  --straw:#e6c36a; --bronze:#b5793f; --purple:#8a5fb0; --tblue:#4f7fc9;
+  --tig:#b07fe0; --fcaw:#7fe08a;
+  --nav-h:66px;
+  --disp:"Chakra Petch",sans-serif; --body:"IBM Plex Sans Variable","Plex Sans Fallback",sans-serif; --mono:"IBM Plex Mono",monospace;
+}
+@font-face{font-family:"Plex Sans Fallback";src:local("Arial");size-adjust:100%;ascent-override:95%;descent-override:24%;line-gap-override:0%}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg0);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden}
+::selection{background:rgba(255,107,26,.45);color:#fff}
+*{scrollbar-width:thin;scrollbar-color:#ff7a2a #171c23}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:#12161c;border-left:1px solid #1e242d}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--ember),var(--molten) 60%,#b34a12);border-radius:8px;border:2px solid #12161c}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--molten))}
+a{color:var(--arc);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+img,svg,canvas{display:block;max-width:100%}
+section{scroll-margin-top:calc(var(--nav-h) + 18px)}
+.wrap{width:min(1220px,92%);margin:0 auto}
+
+/* ---------- grain + progress ---------- */
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:2000;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 9s steps(8) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1300;background:linear-gradient(90deg,var(--straw),var(--bronze),var(--purple),var(--tblue),var(--arc));box-shadow:0 0 12px rgba(255,140,40,.8);border-radius:0 3px 3px 0}
+#progress::after{content:"";position:absolute;right:-3px;top:-2.5px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--gold),0 0 22px 8px rgba(255,107,26,.7)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1200;display:flex;align-items:center;
+  background:rgba(11,13,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+nav.scrolled{border-bottom-color:var(--line);background:rgba(11,13,16,.9)}
+.nav-in{width:min(1280px,94%);margin:0 auto;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:1.15rem;letter-spacing:.06em;color:var(--text)}
+.brand em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--molten));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand svg{filter:drop-shadow(0 0 6px rgba(255,150,50,.7))}
+.nav-links{display:flex;gap:4px;margin-left:auto}
+.nav-links a{position:relative;color:var(--steel);font-size:.86rem;font-weight:500;letter-spacing:.04em;padding:8px 11px;border-radius:8px;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--molten));transform:scaleX(0);transform-origin:left;transition:transform .25s;box-shadow:0 0 8px rgba(255,140,40,.8)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--gold)}
+.nav-links a.active::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+#soundBtn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);color:var(--steel);border-radius:999px;padding:7px 13px;font-size:.78rem;font-weight:600;letter-spacing:.03em;transition:all .2s}
+#soundBtn .dot{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 8px var(--success);animation:pulse 1.6s infinite}
+#soundBtn.off .dot{background:var(--dim-line);box-shadow:none;animation:none}
+#soundBtn:hover{border-color:var(--line2);color:var(--text)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:none;border-radius:11px;font-family:var(--disp);font-weight:600;letter-spacing:.05em;font-size:.9rem;padding:12px 22px;transition:transform .15s,box-shadow .25s,background .25s,border-color .25s;user-select:none}
+.btn:active{transform:scale(.965)}
+.btn-primary{background:linear-gradient(135deg,var(--gold) -20%,var(--molten) 55%,#e04a08);color:#1a0d02;box-shadow:0 4px 22px rgba(255,107,26,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{box-shadow:0 6px 32px rgba(255,120,30,.55),inset 0 1px 0 rgba(255,255,255,.4);transform:translateY(-2px)}
+.btn-ghost{background:rgba(79,195,255,.06);border:1px solid rgba(79,195,255,.35);color:var(--arc2)}
+.btn-ghost:hover{background:rgba(79,195,255,.14);border-color:var(--arc);box-shadow:0 0 22px rgba(79,195,255,.25);transform:translateY(-2px)}
+.btn-sm{padding:9px 15px;font-size:.8rem;border-radius:9px}
+#menuBtn{display:none;background:var(--surface);border:1px solid var(--line);border-radius:9px;width:40px;height:40px;color:var(--text);font-size:1.1rem;line-height:1}
+#mobilePanel{position:fixed;top:var(--nav-h);left:0;right:0;z-index:1190;background:rgba(13,16,20,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 5%;display:none;flex-direction:column;gap:2px}
+#mobilePanel.open{display:flex}
+#mobilePanel a{color:var(--steel);font-weight:600;padding:12px 10px;border-radius:9px;font-family:var(--disp);letter-spacing:.05em}
+#mobilePanel a:hover,#mobilePanel a.active{color:var(--gold);background:rgba(255,140,40,.07)}
+
+/* ---------- hero ---------- */
+#hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 40px) 0 60px;overflow:hidden;
+  background:radial-gradient(1100px 600px at 78% 30%,rgba(79,120,201,.14),transparent 60%),radial-gradient(900px 700px at 12% 82%,rgba(255,107,26,.13),transparent 55%),linear-gradient(180deg,#0b0d10,#0e1116 60%,#0b0d10)}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;will-change:transform}
+.blob.b1{width:520px;height:520px;left:-160px;top:8%;background:radial-gradient(circle,rgba(255,107,26,.22),transparent 65%);animation:drift 16s ease-in-out infinite alternate}
+.blob.b2{width:620px;height:620px;right:-180px;top:-10%;background:radial-gradient(circle,rgba(79,195,255,.16),transparent 65%);animation:drift 20s ease-in-out infinite alternate-reverse}
+.blob.b3{width:420px;height:420px;left:38%;bottom:-220px;background:radial-gradient(circle,rgba(138,95,176,.16),transparent 65%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,-40px) scale(1.12)}}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{position:relative;z-index:3;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.74rem;letter-spacing:.22em;color:var(--ember);border:1px solid rgba(255,140,40,.35);background:rgba(255,107,26,.07);padding:7px 14px;border-radius:999px;text-transform:uppercase}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--molten);box-shadow:0 0 10px var(--molten);animation:pulse 1.4s infinite}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(2.6rem,6.2vw,4.9rem);line-height:1.02;letter-spacing:.01em;margin:22px 0 20px;text-transform:uppercase}
+h1 .arcword{background:linear-gradient(92deg,var(--gold) 0%,var(--molten) 45%,var(--arc) 110%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,120,30,.4))}
+.hero-lede{color:var(--steel);font-size:clamp(1rem,1.4vw,1.13rem);max-width:56ch;margin-bottom:30px}
+.hero-lede strong{color:var(--text);font-weight:600}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+.hero-stats{display:flex;gap:0;border:1px solid var(--line);border-radius:14px;background:rgba(22,26,33,.6);backdrop-filter:blur(6px);overflow:hidden;max-width:560px}
+.hstat{flex:1;padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+.hstat:last-child{border-right:none}
+.hstat b{display:block;font-family:var(--disp);font-size:1.35rem;color:var(--gold)}
+.hstat span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-family:var(--mono)}
+.hero-art{position:relative;display:flex;justify-content:center;will-change:transform}
+.helmet-wrap{position:relative;width:min(380px,80%)}
+.helmet-wrap>svg{width:100%;height:auto;filter:drop-shadow(0 24px 60px rgba(0,0,0,.6)) drop-shadow(0 0 44px rgba(79,195,255,.14))}
+.float-chip{position:absolute;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--arc2);background:rgba(16,22,30,.92);border:1px solid rgba(79,195,255,.35);padding:7px 12px;border-radius:9px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:bob 5s ease-in-out infinite;white-space:nowrap}
+.float-chip.warm{color:var(--gold);border-color:rgba(255,160,60,.4)}
+.fc1{top:6%;left:-14%;animation-delay:.2s}
+.fc2{top:44%;right:-16%;animation-delay:1.4s}
+.fc3{bottom:6%;left:-6%;animation-delay:2.6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.visor-flash{animation:visor 3.4s ease-in-out infinite}
+@keyframes visor{0%,100%{opacity:.55}45%{opacity:1}52%{opacity:.7}60%{opacity:1}}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:4;color:var(--dim);font-family:var(--mono);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(180deg,var(--molten),rgba(255,107,26,0));animation:hint 1.8s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes hint{0%{clip-path:inset(0 0 100% 0)}45%{clip-path:inset(0 0 0 0)}60%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+
+/* ---------- section scaffolding ---------- */
+.sec{position:relative;padding:96px 0}
+.tintline{height:3px;width:min(1220px,92%);margin:0 auto;border-radius:3px;background:linear-gradient(90deg,transparent,var(--straw) 18%,var(--bronze) 40%,var(--purple) 62%,var(--tblue) 84%,transparent);opacity:.55;box-shadow:0 0 18px rgba(138,95,176,.35)}
+.sec-head{max-width:760px;margin-bottom:46px}
+.sec-head h2{font-family:var(--disp);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.7rem);text-transform:uppercase;letter-spacing:.02em;margin:16px 0 12px;line-height:1.1}
+.sec-head p{color:var(--steel)}
+.num-chip{font-family:var(--mono);font-size:.72rem;letter-spacing:.24em;color:var(--arc);text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+.num-chip::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--arc),transparent)}
+#processes{background:radial-gradient(800px 500px at 90% 0%,rgba(79,195,255,.06),transparent 60%),var(--bg0)}
+#lab{background:radial-gradient(1000px 640px at 8% 20%,rgba(255,107,26,.08),transparent 55%),linear-gradient(180deg,#0d1015,#0b0d10)}
+#calculator{background:radial-gradient(900px 560px at 92% 30%,rgba(79,127,201,.09),transparent 60%),var(--bg0)}
+#joints{background:radial-gradient(800px 500px at 10% 80%,rgba(138,95,176,.07),transparent 60%),#0d1015}
+#defects{background:radial-gradient(900px 600px at 85% 90%,rgba(255,77,77,.05),transparent 55%),var(--bg0)}
+#safety{background:radial-gradient(900px 600px at 15% 10%,rgba(94,222,124,.06),transparent 55%),#0d1015}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- process cards ---------- */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.proc-card{position:relative;background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s;overflow:hidden}
+.proc-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--pc),transparent);opacity:.9}
+.proc-card::after{content:"";position:absolute;top:-70px;right:-70px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,var(--pc),transparent 70%);opacity:.07;transition:opacity .3s;pointer-events:none}
+.proc-card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--pc) 45%,var(--line));box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 30px color-mix(in srgb,var(--pc) 14%,transparent)}
+.proc-card:hover::after{opacity:.16}
+.proc-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--pc)}
+.proc-card h3{font-family:var(--disp);font-size:1.5rem;font-weight:700;margin:4px 0 2px}
+.proc-sub{color:var(--dim);font-size:.8rem;margin-bottom:12px}
+.proc-svg{background:rgba(10,13,17,.6);border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
+.proc-svg svg{width:100%;height:auto}
+.proc-rows{display:flex;flex-direction:column;gap:6px;font-size:.8rem;margin-bottom:12px}
+.proc-rows div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #232b35;padding-bottom:5px}
+.proc-rows span{color:var(--dim)}
+.proc-rows b{font-family:var(--mono);font-weight:500;color:var(--text);text-align:right;font-size:.76rem}
+.skill{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--dim);margin-bottom:12px}
+.skill i{width:9px;height:9px;border-radius:50%;background:#2a323e}
+.skill i.on{background:var(--pc);box-shadow:0 0 7px var(--pc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{font-size:.68rem;font-family:var(--mono);letter-spacing:.03em;color:var(--steel);border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.02)}
+.proc-card .btn{margin-top:auto}
+.btn-load{background:color-mix(in srgb,var(--pc) 12%,transparent);border:1px solid color-mix(in srgb,var(--pc) 45%,transparent);color:color-mix(in srgb,var(--pc) 80%,#fff)}
+.btn-load:hover{background:color-mix(in srgb,var(--pc) 22%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--pc) 25%,transparent)}
+
+/* ---------- arc lab ---------- */
+.lab-grid{display:grid;grid-template-columns:1fr 350px;gap:20px;align-items:start}
+.stage{position:relative;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#0a0c0f;box-shadow:inset 0 0 80px rgba(0,0,0,.6),0 20px 60px rgba(0,0,0,.4)}
+.stage canvas{width:100%;height:clamp(380px,44vw,520px)}
+.stage-badge{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:.68rem;letter-spacing:.18em;color:var(--ember);background:rgba(10,12,15,.7);border:1px solid rgba(255,140,40,.3);border-radius:7px;padding:5px 10px;pointer-events:none}
+.readouts{display:grid;grid-template-columns:150px 1fr 1fr 1fr 1.5fr;gap:12px;margin-top:14px}
+.ro{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.ro label{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ro b{font-family:var(--disp);font-size:1.25rem;font-weight:600;color:var(--text)}
+.ro b small{font-size:.7rem;color:var(--dim);font-family:var(--mono);font-weight:400}
+.ro .ro-net{font-size:.62rem;color:var(--dim);font-family:var(--mono);font-weight:400}
+.ro.gauge{flex-direction:row;align-items:center;gap:12px;padding:10px 12px}
+.gauge svg{width:62px;height:62px;flex:none}
+.gauge .g-txt b{font-size:1.45rem;line-height:1}
+.gauge .g-txt label{display:block}
+#verdictChip{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:600;font-size:.95rem;padding:4px 0}
+#verdictChip .vd{width:9px;height:9px;border-radius:50%;flex:none}
+#verdictChip.ok{color:var(--success)}#verdictChip.ok .vd{background:var(--success);box-shadow:0 0 10px var(--success);animation:pulse 1.5s infinite}
+#verdictChip.warn{color:var(--warning)}#verdictChip.warn .vd{background:var(--warning);box-shadow:0 0 10px var(--warning);animation:pulse 1.1s infinite}
+#verdictChip.bad{color:var(--danger)}#verdictChip.bad .vd{background:var(--danger);box-shadow:0 0 10px var(--danger);animation:pulse .7s infinite}
+#issueTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.itag{font-size:.64rem;font-family:var(--mono);padding:2px 8px;border-radius:999px;border:1px solid;letter-spacing:.02em}
+.itag.good{color:var(--success);border-color:rgba(94,222,124,.4);background:rgba(94,222,124,.07)}
+.itag.warn{color:var(--warning);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.07)}
+.itag.bad{color:var(--danger);border-color:rgba(255,77,77,.4);background:rgba(255,77,77,.07)}
+.controls{position:sticky;top:calc(var(--nav-h) + 14px);background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line2);border-radius:18px;padding:18px 16px;max-height:calc(100vh - var(--nav-h) - 30px);overflow-y:auto}
+.controls::-webkit-scrollbar{width:8px}
+.controls h3{font-family:var(--disp);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:14px;color:var(--gold)}
+.ctl-group{border:1px solid var(--line);border-radius:12px;padding:12px 12px 6px;margin-bottom:12px;background:rgba(10,13,17,.35)}
+.ctl-group>legend,.ctl-group>.g-title{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--arc);margin-bottom:8px;display:block}
+.ctl{margin-bottom:11px}
+.ctl .lrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.ctl .lrow label{font-size:.78rem;color:var(--steel);font-weight:500}
+.ctl .lrow output{font-family:var(--mono);font-size:.76rem;color:var(--gold);font-weight:500}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--molten) var(--p,50%),#2a323e var(--p,50%));outline:none;transition:box-shadow .2s}
+input[type=range]:hover{box-shadow:0 0 12px rgba(255,107,26,.35)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold),var(--molten) 70%);border:2px solid #0b0d10;box-shadow:0 0 10px rgba(255,140,40,.8);cursor:grab;transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+input[type=range]::-webkit-slider-thumb:active{cursor:grabbing;transform:scale(1.1)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold),var(--molten) 70%);border:2px solid #0b0d10;box-shadow:0 0 10px rgba(255,140,40,.8);cursor:grab}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#2a323e}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--ember),var(--molten))}
+select{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:9px 10px;font-size:.82rem;outline:none;transition:border-color .2s}
+select:hover,select:focus{border-color:var(--arc)}
+.sel-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.sel-row .ctl{margin-bottom:0}
+.switchrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:.78rem;color:var(--steel)}
+.switch{position:relative;width:44px;height:26px;flex:none}
+.switch input{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch .knob{position:absolute;inset:0;border-radius:999px;background:#2a323e;border:1px solid var(--line2);transition:background .25s,border-color .25s;cursor:pointer}
+.switch .knob::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#7d8a99;transition:transform .25s,background .25s,box-shadow .25s}
+.switch input:checked+.knob{background:rgba(79,195,255,.25);border-color:var(--arc)}
+.switch input:checked+.knob::after{transform:translateX(20px);background:var(--arc2);box-shadow:0 0 9px var(--arc)}
+.switch input:focus-visible+.knob{outline:2px solid var(--arc);outline-offset:2px}
+.ctl-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.btn-ctl{background:var(--surface2);border:1px solid var(--line2);color:var(--text);border-radius:10px;padding:10px 8px;font-family:var(--disp);font-weight:600;font-size:.76rem;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s}
+.btn-ctl:hover{border-color:var(--ember);color:var(--gold);box-shadow:0 0 14px rgba(255,140,40,.2);transform:translateY(-1px)}
+.btn-ctl:active{transform:scale(.96)}
+.btn-ctl.hot{background:linear-gradient(135deg,rgba(255,107,26,.2),rgba(255,158,61,.1));border-color:rgba(255,140,40,.5);color:var(--gold)}
+.btn-ctl.cool{border-color:rgba(79,195,255,.4);color:var(--arc2)}
+.btn-ctl.cool:hover{border-color:var(--arc);box-shadow:0 0 14px rgba(79,195,255,.25);color:var(--arc2)}
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 10px}
+.preset{background:rgba(10,13,17,.5);border:1px solid var(--line2);color:var(--steel);border-radius:999px;padding:6px 11px;font-family:var(--mono);font-size:.66rem;letter-spacing:.02em;cursor:pointer;transition:all .2s}
+.preset:hover{color:var(--text);border-color:var(--ember)}
+.preset[aria-pressed="true"]{background:rgba(255,107,26,.16);border-color:var(--ember);color:var(--gold)}
+.preset-hint{font-size:.72rem;color:var(--steel);line-height:1.5;margin:0 0 12px;border-left:2px solid var(--ember);padding-left:10px}
+.preset-hint b{color:var(--gold)}
+.proc-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.proc-tab{flex:1;min-width:110px;background:var(--surface2);border:1px solid var(--line2);color:var(--steel);border-radius:10px;padding:9px 8px;font-family:var(--disp);font-weight:600;font-size:.74rem;letter-spacing:.05em;cursor:pointer;transition:all .2s}
+.proc-tab:hover{color:var(--text);border-color:var(--ember)}
+.proc-tab.on{background:linear-gradient(180deg,rgba(255,107,26,.22),rgba(255,107,26,.08));border-color:var(--ember);color:var(--gold)}
+.chart-card{margin-top:16px;background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line2);border-radius:18px;padding:18px 16px}
+.chart-card h3{display:flex;align-items:center;gap:8px;font-family:var(--disp);font-size:.95rem;margin:0 0 12px;color:var(--text)}
+.chart-flex{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.chart-plot{flex:1 1 420px;min-width:300px}
+.chart-plot svg{width:100%;height:auto;display:block}
+.chart-legend{flex:0 0 220px;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.chart-legend li{display:flex;align-items:center;gap:9px;font-size:.74rem;color:var(--steel)}
+.chart-legend li svg{flex:0 0 22px}
+.chart-legend li b{color:var(--text);font-weight:600}
+.chart-legend li small{margin-left:auto;color:var(--dim);font-family:var(--mono);font-size:.66rem}
+.chart-note{font-size:.72rem;color:var(--dim);margin-top:12px;line-height:1.5;border-top:1px dashed var(--line);padding-top:10px}
+@media (max-width:700px){.chart-legend{flex:1 1 100%}}
+.lab-note{font-size:.72rem;color:var(--dim);margin-top:12px;line-height:1.5;border-top:1px dashed var(--line);padding-top:10px}
+.lab-note b{color:var(--steel)}
+
+/* ---------- calculator ---------- */
+.calc-grid{display:grid;grid-template-columns:400px 1fr;gap:22px;align-items:start}
+.calc-form{background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line2);border-radius:18px;padding:22px}
+.calc-form h3{font-family:var(--disp);font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--arc);margin-bottom:18px;display:flex;gap:9px;align-items:center}
+.f-field{margin-bottom:16px}
+.f-field>label{display:block;font-size:.76rem;font-weight:600;letter-spacing:.05em;color:var(--steel);margin-bottom:7px;text-transform:uppercase;font-family:var(--mono)}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;background:transparent;border:none;color:var(--dim);font-family:var(--disp);font-weight:600;font-size:.76rem;letter-spacing:.04em;padding:8px 4px;min-height:36px;border-radius:8px;transition:all .2s}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:linear-gradient(135deg,rgba(255,107,26,.85),rgba(224,74,8,.85));color:#1a0d02;box-shadow:0 2px 10px rgba(255,107,26,.35)}
+.seg.cool button.on{background:linear-gradient(135deg,rgba(79,195,255,.85),rgba(47,127,201,.85));color:#04121c;box-shadow:0 2px 10px rgba(79,195,255,.3)}
+.thk-row{display:flex;align-items:center;gap:12px}
+.thk-row input{flex:1}
+.thk-val{font-family:var(--mono);font-size:.9rem;color:var(--gold);min-width:86px;text-align:right;font-weight:500}
+.unit-mini{display:flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.unit-mini button{background:transparent;border:none;color:var(--dim);font-family:var(--mono);font-size:.68rem;padding:5px 9px;transition:all .2s}
+.unit-mini button.on{background:rgba(79,195,255,.18);color:var(--arc2)}
+.calc-out{display:flex;flex-direction:column;gap:14px}
+.spec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.spec{background:linear-gradient(180deg,var(--surface),#151a22);border:1px solid var(--line);border-radius:14px;padding:15px 16px;position:relative;overflow:hidden;transition:border-color .3s}
+.spec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--molten));opacity:.7}
+.spec.cool::before{background:linear-gradient(180deg,var(--arc2),var(--tblue))}
+.spec label{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:5px}
+.spec b{font-family:var(--disp);font-size:1.18rem;font-weight:600;line-height:1.25;display:block}
+.spec small{font-size:.7rem;color:var(--dim);font-family:var(--mono);display:block;margin-top:3px}
+.spec.pulse{animation:specpulse .5s ease}
+@keyframes specpulse{0%{border-color:var(--ember);box-shadow:0 0 18px rgba(255,140,40,.3)}100%{border-color:var(--line);box-shadow:none}}
+.spec.hidden{display:none}
+.notes-box{background:rgba(79,195,255,.05);border:1px solid rgba(79,195,255,.22);border-radius:14px;padding:15px 17px}
+.notes-box h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.2em;color:var(--arc);text-transform:uppercase;margin-bottom:9px}
+.notes-box ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.notes-box li{font-size:.82rem;color:var(--steel);padding-left:20px;position:relative}
+.notes-box li::before{content:"▸";position:absolute;left:2px;color:var(--ember)}
+.calc-actions{display:flex;gap:11px;flex-wrap:wrap}
+
+/* ---------- joints & positions ---------- */
+.jp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.jp-panel{background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line2);border-radius:18px;padding:20px}
+.jp-panel h3{font-family:var(--disp);font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;color:var(--gold);display:flex;align-items:center;gap:9px}
+.jp-panel.pos h3{color:var(--arc)}
+.tabrow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.tabrow button{background:var(--surface2);border:1px solid var(--line2);color:var(--steel);border-radius:9px;padding:8px 14px;min-height:40px;font-family:var(--disp);font-weight:600;font-size:.78rem;letter-spacing:.05em;transition:all .2s}
+.tabrow button:hover{color:var(--text);border-color:var(--ember)}
+.tabrow button[aria-selected="true"]{background:linear-gradient(135deg,rgba(255,107,26,.22),rgba(255,158,61,.1));border-color:var(--molten);color:var(--gold);box-shadow:0 0 14px rgba(255,107,26,.2)}
+.jp-panel.pos .tabrow button[aria-selected="true"]{background:linear-gradient(135deg,rgba(79,195,255,.2),rgba(79,127,201,.1));border-color:var(--arc);color:var(--arc2);box-shadow:0 0 14px rgba(79,195,255,.2)}
+.jp-stage{background:rgba(9,11,15,.7);border:1px solid var(--line);border-radius:13px;padding:10px;margin-bottom:14px}
+.jp-stage svg{width:100%;height:auto}
+.jp-fade{animation:jpfade .45s ease}
+@keyframes jpfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.jp-info h4{font-family:var(--disp);font-size:1.05rem;margin-bottom:6px}
+.jp-info p{font-size:.85rem;color:var(--steel);margin-bottom:11px}
+.jp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.jchip{font-family:var(--mono);font-size:.68rem;color:var(--gold);border:1px solid rgba(255,160,60,.35);background:rgba(255,140,40,.06);padding:4px 10px;border-radius:999px}
+.jp-panel.pos .jchip{color:var(--arc2);border-color:rgba(79,195,255,.35);background:rgba(79,195,255,.06)}
+
+/* ---------- defects ---------- */
+.def-toolbar{display:flex;gap:12px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.searchbox{position:relative;flex:1;min-width:230px;max-width:440px}
+.searchbox input{width:100%;background:var(--surface);border:1px solid var(--line2);border-radius:11px;color:var(--text);padding:12px 40px 12px 42px;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s}
+.searchbox input:focus{border-color:var(--arc);box-shadow:0 0 16px rgba(79,195,255,.2)}
+.searchbox input::placeholder{color:var(--dim)}
+.searchbox .s-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);pointer-events:none}
+.searchbox .s-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--surface2);border:1px solid var(--line2);color:var(--steel);width:34px;height:34px;border-radius:7px;font-size:.75rem;display:none;align-items:center;justify-content:center}
+.searchbox .s-clear.show{display:flex}
+.searchbox .s-clear:hover{color:var(--danger);border-color:var(--danger)}
+#defCount{font-family:var(--mono);font-size:.74rem;color:var(--dim);letter-spacing:.08em}
+.def-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.def-card{background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.def-card:hover{border-color:var(--line2)}
+.def-card.hide{display:none}
+.def-head{width:100%;background:transparent;border:none;color:var(--text);display:flex;align-items:center;gap:13px;padding:16px 17px;text-align:left}
+.def-head .d-icon{width:44px;height:44px;flex:none;border-radius:10px;background:rgba(10,13,17,.7);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.def-head .d-txt{flex:1}
+.def-h{font-size:inherit;font-weight:inherit}
+.def-head .d-name{font-family:var(--disp);font-size:1rem;font-weight:600;display:block}
+.def-head .d-blurb{font-size:.75rem;color:var(--dim);display:block;margin-top:1px}
+.sev{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;padding:3px 9px;border-radius:999px;text-transform:uppercase;flex:none}
+.sev.high{color:var(--danger);border:1px solid rgba(255,77,77,.45);background:rgba(255,77,77,.08)}
+.sev.med{color:var(--warning);border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
+.sev.low{color:var(--info);border:1px solid rgba(79,195,255,.45);background:rgba(79,195,255,.08)}
+.chev{color:var(--dim);transition:transform .3s;flex:none}
+.def-card.open .chev{transform:rotate(180deg);color:var(--ember)}
+.def-card.open{border-color:rgba(255,140,40,.4);box-shadow:0 0 22px rgba(255,107,26,.08)}
+.def-body{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.7,.2,1)}
+.def-body-in{padding:2px 17px 17px;display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px dashed var(--line)}
+.def-body h5{font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;margin:12px 0 7px}
+.def-body .causes h5{color:var(--warning)}
+.def-body .fixes h5{color:var(--success)}
+.def-body ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.def-body li{font-size:.79rem;color:var(--steel);padding-left:15px;position:relative}
+.def-body .causes li::before{content:"·";position:absolute;left:2px;color:var(--warning);font-weight:700}
+.def-body .fixes li::before{content:"✓";position:absolute;left:0;color:var(--success);font-size:.62rem;top:3px}
+#defEmpty{display:none;text-align:center;padding:50px 20px;border:1px dashed var(--line2);border-radius:15px;color:var(--dim)}
+#defEmpty.show{display:block}
+#defEmpty b{color:var(--steel);display:block;font-family:var(--disp);font-size:1.1rem;margin-bottom:6px}
+
+/* ---------- safety ---------- */
+.safe-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start;margin-bottom:20px}
+.shade-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.shade-table th{font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--arc);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2);background:rgba(79,195,255,.04)}
+.shade-table td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--steel)}
+.shade-table tr:hover td{background:rgba(255,140,40,.04);color:var(--text)}
+.shade-table td:last-child{font-family:var(--disp);font-weight:600;color:var(--gold)}
+.shade-pill{display:inline-block;width:26px;height:16px;border-radius:4px;margin-right:8px;vertical-align:-3px;border:1px solid rgba(255,255,255,.15)}
+.shade-note{font-size:.72rem;color:var(--dim);margin-top:10px}
+.ppe-panel{background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line2);border-radius:18px;padding:20px}
+.ppe-top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.ppe-ring{position:relative;width:74px;height:74px;flex:none}
+.ppe-ring svg{transform:rotate(-90deg)}
+.ppe-ring .pr-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:700;font-size:.95rem;color:var(--success)}
+.ppe-top h3{font-family:var(--disp);font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em}
+#ppeStatus{font-size:.78rem;color:var(--dim);font-family:var(--mono)}
+#ppeStatus.ready{color:var(--success)}
+.ppe-list{display:flex;flex-direction:column;gap:7px}
+.ppe-item{display:flex;align-items:center;gap:11px;background:rgba(10,13,17,.5);border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;transition:all .2s;font-size:.83rem;color:var(--steel)}
+.ppe-item:hover{border-color:var(--line2);color:var(--text)}
+.ppe-item input{position:absolute;opacity:0;pointer-events:none}
+.ppe-box{width:19px;height:19px;flex:none;border-radius:6px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;transition:all .2s;color:transparent;font-size:.7rem}
+.ppe-item.done{border-color:rgba(94,222,124,.4);background:rgba(94,222,124,.05);color:var(--text)}
+.ppe-item.done .ppe-box{background:var(--success);border-color:var(--success);color:#06210e;box-shadow:0 0 10px rgba(94,222,124,.5)}
+.rules-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rule-card{background:linear-gradient(180deg,var(--surface),#141821);border:1px solid var(--line);border-radius:15px;padding:18px;transition:transform .25s,border-color .25s}
+.rule-card:hover{transform:translateY(-4px);border-color:rgba(94,222,124,.35)}
+.rule-card .r-ic{width:40px;height:40px;border-radius:10px;background:rgba(94,222,124,.08);border:1px solid rgba(94,222,124,.3);display:flex;align-items:center;justify-content:center;margin-bottom:12px;color:var(--success)}
+.rule-card h4{font-family:var(--disp);font-size:.95rem;margin-bottom:6px}
+.rule-card p{font-size:.78rem;color:var(--steel)}
+.rule-card p b{color:var(--warning)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:#0a0c0f;padding:44px 0 34px;position:relative}
+footer::before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--straw),var(--bronze),var(--purple),var(--tblue),transparent);opacity:.6}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot-brand p{color:var(--dim);font-size:.8rem;max-width:38ch;margin-top:10px}
+.foot-links{display:flex;gap:44px;flex-wrap:wrap}
+.foot-links .foot-h{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:11px;font-weight:500}
+.foot-links a{display:block;color:var(--steel);font-size:.83rem;padding:3px 0;transition:color .2s}
+.foot-links a:hover{color:var(--gold)}
+.foot-linkbtn{display:block;background:none;border:none;text-align:left;color:var(--steel);font-size:.83rem;padding:3px 0;cursor:pointer;font-family:inherit;transition:color .2s}
+.foot-linkbtn:hover{color:var(--gold)}
+#btnOffline{background:var(--surface2);border:1px solid var(--line2);color:var(--text)}
+#btnOffline:hover{border-color:var(--ember);color:var(--gold)}
+@media (max-width:700px){#btnOffline{display:none}}
+.foot-base{margin-top:34px;padding-top:18px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.7rem;color:var(--dim)}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:1100;width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--line2);color:var(--gold);font-size:1.05rem;opacity:0;pointer-events:none;transform:translateY(14px);transition:all .3s;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{border-color:var(--ember);box-shadow:0 0 20px rgba(255,140,40,.3)}
+#toasts{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1400;display:flex;flex-direction:column;gap:9px;align-items:center;pointer-events:none}
+.toast{background:rgba(20,25,32,.95);border:1px solid var(--line2);border-left:3px solid var(--molten);color:var(--text);font-size:.83rem;padding:11px 18px;border-radius:11px;box-shadow:0 12px 34px rgba(0,0,0,.55);backdrop-filter:blur(8px);opacity:0;transform:translateY(14px);transition:all .35s cubic-bezier(.2,.7,.2,1);max-width:88vw}
+.toast.show{opacity:1;transform:none}
+.toast.ok{border-left-color:var(--success)}
+.toast.cool{border-left-color:var(--arc)}
+:focus-visible{outline:2px solid var(--arc);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:2000;background:var(--molten);color:#180a02;font-weight:600;padding:10px 16px;border-radius:0 0 10px 10px;transition:top .2s;text-decoration:none}
+.skip:focus{top:0}
+.ns-banner{margin:18px 0;padding:14px 18px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);border-radius:12px;color:var(--text);font-size:.9rem}
+.ns-banner b{color:var(--warning)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1120px){
+  .proc-grid{grid-template-columns:1fr 1fr}
+  .readouts{grid-template-columns:150px 1fr 1fr;}
+  .readouts .ro.verdict{grid-column:span 2}
+  .rules-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:960px){
+  .nav-links{display:none}
+  #menuBtn{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero-art{order:-1;margin-top:10px}
+  .helmet-wrap{width:min(250px,60%)}
+  .fc1{left:-24%}.fc2{right:-24%}
+  h1{font-size:clamp(2.3rem,9vw,3.4rem)}
+  .lab-grid{grid-template-columns:1fr}
+  .controls{position:static;max-height:none}
+  .calc-grid{grid-template-columns:1fr}
+  .jp-grid{grid-template-columns:1fr}
+  .safe-grid{grid-template-columns:1fr}
+  .def-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .sec{padding:66px 0}
+  .proc-grid{grid-template-columns:1fr}
+  .readouts{grid-template-columns:1fr 1fr}
+  .ro.gauge{grid-column:span 2}
+  .readouts .ro.verdict{grid-column:span 2}
+  .spec-grid{grid-template-columns:1fr 1fr}
+  .rules-grid{grid-template-columns:1fr}
+  .hero-stats{flex-wrap:wrap}
+  .hstat{flex:1 1 45%;border-bottom:1px solid var(--line)}
+  .nav-cta .btn{display:none}
+  #soundBtn span.lbl{display:none}
+  .stage canvas{height:360px}
+  .def-body-in{grid-template-columns:1fr}
+  .float-chip{font-size:.62rem;padding:5px 8px}
+}
+@media(max-width:700px){
+  #toasts{bottom:80px;width:calc(100vw - 32px)}
+  .toast{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  /* AG-036: the .001s reset must not spin infinite loops at ~1000Hz (the "shake").
+     iteration-count:1 above halts one-shot motion; these ambient hero cues are
+     re-asserted at their authored slow cadence so the viewer sees a gentle LED
+     pulse, chip bob and scroll drip at a fixed rate on any GPU / motion setting.
+     SCOPE (user clarification): the slow-cadence requirement applies to AMBIENT UI
+     elements only (hero LEDs, chips, scroll drip, visor). The Arc Lab weld simulation
+     is deliberately exempt — rAF-driven canvas, real-time and physically accurate under
+     reduce-motion; travel speed, heat input and verdict are never slowed. */
+  .kicker::before{animation:pulse 1.4s infinite!important}
+  #soundBtn:not(.off) .dot{animation:pulse 1.6s infinite!important}
+  .float-chip{animation:bob 5s ease-in-out infinite!important}
+  .scroll-hint::after{animation:hint 1.8s cubic-bezier(.45,0,.25,1) infinite!important}
+  .visor-flash{animation:visor 3.4s ease-in-out infinite!important}
+}
+/* AG-030: field-manual print sheet */
+@media print{
+  nav,#mobilePanel,#toTop,#toasts,.grain,#progress,.controls,.hero-art,.scroll-hint,.hero-ctas,.calc-actions,.ctl-actions,.def-toolbar,.tabrow,.tintline,.blob,#heroCanvas{display:none!important}
+  body{background:#fff;color:#111}
+  #hero{min-height:0;background:#fff;padding:10px 0}
+  .sec{padding:14px 0;break-inside:avoid}
+  h1,h2,h3,h4,.sec-head h2,.spec b,.ro b{color:#111}
+  .hero-lede,.sec-head p,.proc-sub,.lab-note{color:#333}
+  .spec,.proc-card,.jp-panel,.ppe-panel,.notes-box,.def-card,.stage{background:#fff;border-color:#bbb;box-shadow:none}
+  .def-body{max-height:none!important}
+  .def-card{break-inside:avoid}
+  a{color:#111}
+  footer{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d8894"/><stop offset=".5" stop-color="#59636e"/><stop offset="1" stop-color="#3d454f"/>
+    </linearGradient>
+    <linearGradient id="gSteelV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d8894"/><stop offset=".5" stop-color="#59636e"/><stop offset="1" stop-color="#3d454f"/>
+    </linearGradient>
+    <linearGradient id="gMolten" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd98a"/><stop offset=".45" stop-color="#ff8c2a"/><stop offset="1" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="gTint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e6c36a"/><stop offset=".35" stop-color="#b5793f"/><stop offset=".68" stop-color="#8a5fb0"/><stop offset="1" stop-color="#4f7fc9"/>
+    </linearGradient>
+    <radialGradient id="gArc" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#9be2ff"/><stop offset=".7" stop-color="#4fc3ff" stop-opacity=".55"/><stop offset="1" stop-color="#4fc3ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gCopper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8a06a"/><stop offset="1" stop-color="#9c5a2e"/>
+    </linearGradient>
+    <linearGradient id="gHelmet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b323d"/><stop offset=".55" stop-color="#1a1f27"/><stop offset="1" stop-color="#12151b"/>
+    </linearGradient>
+    <linearGradient id="gVisor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d2438"/><stop offset=".5" stop-color="#123a56"/><stop offset="1" stop-color="#0a1c2c"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<nav id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#hero" aria-label="ArcGuide home">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 20 L14 6 L17 9 L9 21 Z" fill="url(#gSteelV)"/><path d="M17 9 L21 5" stroke="#e8a06a" stroke-width="2.4" stroke-linecap="round"/><path d="M22 3 l1.2 2.6L26 6.8l-2.6 1.2L22 10.6 20.8 8 18.2 6.8 20.8 5.6Z" fill="#ffc857"/><circle cx="22" cy="6.8" r="1.3" fill="#fff"/></svg>
+      ARC<em>GUIDE</em>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#processes">Processes</a>
+      <a href="#lab">Arc Lab</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#joints">Joints &amp; Positions</a>
+      <a href="#defects">Defects</a>
+      <a href="#safety">Safety</a>
+    </div>
+    <div class="nav-cta">
+      <button id="soundBtn" aria-pressed="true" title="Toggle arc audio (starts after first interaction)">
+        <span class="dot"></span>
+        <svg id="soundIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><line class="mute-x" x1="15" y1="9" x2="21" y2="15" style="display:none"/><line class="mute-x" x1="21" y1="9" x2="15" y2="15" style="display:none"/></svg>
+        <span class="lbl" id="soundLbl">Arc audio on</span>
+      </button>
+      <button class="btn btn-sm" id="btnOffline" title="Download this manual as one self-contained HTML file">⤓ Save offline</button>
+      <a class="btn btn-primary btn-sm" href="#lab">Enter Arc Lab</a>
+      <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+    </div>
+  </div>
+</nav>
+<div id="mobilePanel">
+  <a href="#processes">Processes</a><a href="#lab">Arc Lab</a><a href="#calculator">Calculator</a>
+  <a href="#joints">Joints &amp; Positions</a><a href="#defects">Defects</a><a href="#safety">Safety</a>
+</div>
+
+<main id="main">
+<noscript>
+  <style>.lab-grid,.calc-grid,.jp-grid,.def-toolbar,#defGrid,#defEmpty,.ppe-panel{display:none!important}</style>
+  <div class="wrap"><div class="ns-banner"><b>JavaScript is off.</b> The Arc Lab, calculator, defect clinic, joint diagrams and PPE checklist need scripting. The process cards, lens-shade table and safety rules below remain fully readable.</div></div>
+</noscript>
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker rv">Field manual · Rev 2026.1</span>
+      <h1 class="rv" style="--d:.08s">Master<br>the <span class="arcword">Arc.</span></h1>
+      <p class="hero-lede rv" style="--d:.16s">A shop-floor guide to <strong>MIG, TIG, Stick &amp; Flux-Cored</strong> — dial in amperage, voltage and travel speed, decode every weld position, and diagnose defects before they cost you a coupon. Includes a <strong>live arc sandbox</strong> that shows exactly what your parameters do to the bead.</p>
+      <div class="hero-ctas rv" style="--d:.24s">
+        <a class="btn btn-primary" href="#calculator">Dial in my settings
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="#lab">Enter the Arc Lab</a>
+      </div>
+      <div class="hero-stats rv" style="--d:.32s">
+        <div class="hstat"><b>4</b><span>Processes</span></div>
+        <div class="hstat"><b>6</b><span>Positions</span></div>
+        <div class="hstat"><b>8</b><span>Defects decoded</span></div>
+        <div class="hstat"><b>0</b><span>Guesswork</span></div>
+      </div>
+    </div>
+    <div class="hero-art rv" style="--d:.2s">
+      <div class="parallax">
+      <div class="helmet-wrap">
+        <svg viewBox="0 0 320 360" role="img" aria-label="Auto-darkening welding helmet with glowing arc reflected in the visor">
+          <path d="M160 20 C 92 20 56 66 52 128 L48 210 C46 270 84 318 130 334 L190 334 C236 318 274 270 272 210 L268 128 C264 66 228 20 160 20 Z" fill="url(#gHelmet)" stroke="#39434f" stroke-width="2"/>
+          <path d="M160 20 C 110 20 80 46 66 84 C 100 60 220 60 254 84 C240 46 210 20 160 20Z" fill="#242b35"/>
+          <path d="M60 108 C 110 92 210 92 260 108" stroke="#39434f" stroke-width="2" fill="none"/>
+          <path d="M56 150 C 40 200 52 260 96 306" stroke="url(#gTint)" stroke-width="5" fill="none" opacity=".28" stroke-linecap="round"/>
+          <path d="M264 150 C 280 200 268 260 224 306" stroke="url(#gTint)" stroke-width="5" fill="none" opacity=".2" stroke-linecap="round"/>
+          <rect x="82" y="118" width="156" height="70" rx="12" fill="#0c1015" stroke="#39434f" stroke-width="2.5"/>
+          <rect x="90" y="126" width="140" height="54" rx="8" fill="url(#gVisor)"/>
+          <g class="visor-flash">
+            <ellipse cx="160" cy="153" rx="34" ry="16" fill="url(#gArc)"/>
+            <path d="M160 138 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z" fill="#fff"/>
+            <path d="M120 166 l14 -8 M200 166 l-14 -8 M138 136 l6 8 M182 136 l-6 8" stroke="#9be2ff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+          </g>
+          <rect x="90" y="126" width="140" height="54" rx="8" fill="none" stroke="#4fc3ff" stroke-width="1" opacity=".4"/>
+          <rect x="118" y="196" width="84" height="12" rx="6" fill="#0c1015" stroke="#39434f" stroke-width="1.5"/>
+          <circle cx="132" cy="202" r="3" fill="#5ede7c"><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="146" cy="202" r="3" fill="#ffb020" opacity=".7"/>
+          <circle cx="160" cy="202" r="3" fill="#4fc3ff" opacity=".7"/>
+          <circle cx="58" cy="160" r="10" fill="#1c222b" stroke="#39434f" stroke-width="2"/>
+          <circle cx="262" cy="160" r="10" fill="#1c222b" stroke="#39434f" stroke-width="2"/>
+          <circle cx="58" cy="160" r="3.5" fill="#59636e"/><circle cx="262" cy="160" r="3.5" fill="#59636e"/>
+          <path d="M100 236 C 130 252 190 252 220 236 L216 292 C 186 310 134 310 104 292 Z" fill="#161b22" stroke="#2a323e" stroke-width="2"/>
+          <path d="M118 258 h84 M122 274 h76" stroke="#2a323e" stroke-width="2" stroke-linecap="round"/>
+          <text x="160" y="330" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#59636e" letter-spacing="3">ADF · DIN 9–13</text>
+        </svg>
+        <span class="float-chip warm fc1"> Shade #11 · 160 A</span>
+        <span class="float-chip fc2">C25 · 14 L/min</span>
+        <span class="float-chip warm fc3">DCEP · ER70S-6</span>
+      </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<div class="tintline" aria-hidden="true"></div>
+
+<!-- ============ PROCESSES ============ -->
+<section id="processes" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="num-chip">01 · Processes</span>
+      <h2>Four arcs. Four disciplines.</h2>
+      <p>Every process is a trade between speed, control, portability and cleanliness. Pick the tool that matches the job — then load its baseline straight into the calculator.</p>
+    </div>
+    <div class="proc-grid">
+
+      <article class="proc-card rv" style="--pc:var(--arc);--d:.05s">
+        <span class="proc-tag">GMAW · WIRE + GAS</span>
+        <h3>MIG</h3>
+        <p class="proc-sub">The production workhorse</p>
+        <div class="proc-svg"><svg viewBox="0 0 280 170">
+          <rect x="60" y="132" width="160" height="20" rx="3" fill="url(#gSteel)"/>
+          <path d="M126 96 L106 132 L174 132 L154 96 Z" fill="#4fc3ff" opacity=".12"/>
+          <rect x="120" y="16" width="40" height="52" rx="7" fill="url(#gSteelV)" stroke="#39434f"/>
+          <path d="M124 68 L156 68 L150 98 L130 98 Z" fill="#2b323d" stroke="#39434f"/>
+          <rect x="135" y="72" width="10" height="20" fill="url(#gCopper)"/>
+          <line x1="140" y1="92" x2="140" y2="126" stroke="#e8a06a" stroke-width="2.5"/>
+          <ellipse cx="140" cy="132" rx="20" ry="6" fill="url(#gMolten)"/>
+          <circle cx="140" cy="126" r="13" fill="url(#gArc)"/>
+          <path d="M158 118 l8 -5 M122 118 l-8 -5 M140 108 v-7" stroke="#9be2ff" stroke-width="1.5" stroke-linecap="round"/>
+          <text x="196" y="34" font-family="IBM Plex Mono,monospace" font-size="9" fill="#6d7a8a">solid wire</text>
+          <text x="182" y="112" font-family="IBM Plex Mono,monospace" font-size="9" fill="#4fc3ff">Ar/CO₂ shield</text>
+        </svg></div>
+        <div class="proc-rows">
+          <div><span>Polarity</span><b>DCEP</b></div>
+          <div><span>Shielding</span><b>C25 · 12–16 L/min</b></div>
+          <div><span>Current</span><b>40–320 A</b></div>
+          <div><span>Deposition</span><b>3–8 kg/h</b></div>
+        </div>
+        <div class="skill">Skill floor <i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="tags"><span class="tag">Sheet metal</span><span class="tag">Fab shops</span><span class="tag">Long runs</span></div>
+        <button class="btn btn-sm btn-load" data-proc="mig">Load settings →</button>
+      </article>
+
+      <article class="proc-card rv" style="--pc:var(--tig);--d:.12s">
+        <span class="proc-tag">GTAW · TUNGSTEN + GAS</span>
+        <h3>TIG</h3>
+        <p class="proc-sub">The surgeon's arc</p>
+        <div class="proc-svg"><svg viewBox="0 0 280 170">
+          <rect x="60" y="132" width="160" height="20" rx="3" fill="url(#gSteel)"/>
+          <path d="M150 92 L132 132 L196 132 L172 92 Z" fill="#b07fe0" opacity=".1"/>
+          <g transform="rotate(18 160 60)">
+            <rect x="146" y="10" width="28" height="52" rx="9" fill="#2b323d" stroke="#39434f"/>
+            <path d="M148 62 L172 62 L168 92 L152 92 Z" fill="#c98a8a" opacity=".9"/>
+            <line x1="160" y1="92" x2="160" y2="120" stroke="#d7dde4" stroke-width="2.4"/>
+          </g>
+          <line x1="66" y1="96" x2="136" y2="126" stroke="#e8a06a" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="152" cy="132" rx="17" ry="5.5" fill="url(#gMolten)"/>
+          <path d="M138 131 q7 -5 14 0 q7 -5 14 0" stroke="#ffd98a" stroke-width="1.4" fill="none" opacity=".8"/>
+          <circle cx="153" cy="124" r="12" fill="url(#gArc)"/>
+          <text x="40" y="86" font-family="IBM Plex Mono,monospace" font-size="9" fill="#e8a06a">filler rod</text>
+          <text x="190" y="30" font-family="IBM Plex Mono,monospace" font-size="9" fill="#b07fe0">2% lanthanated</text>
+        </svg></div>
+        <div class="proc-rows">
+          <div><span>Polarity</span><b>DCEN · AC for Al</b></div>
+          <div><span>Shielding</span><b>Pure Ar · 8–12 L/min</b></div>
+          <div><span>Current</span><b>15–300 A</b></div>
+          <div><span>Deposition</span><b>0.5–2 kg/h</b></div>
+        </div>
+        <div class="skill">Skill floor <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="tags"><span class="tag">Stainless</span><span class="tag">Aluminum</span><span class="tag">Root passes</span><span class="tag">Aerospace</span></div>
+        <button class="btn btn-sm btn-load" data-proc="tig">Load settings →</button>
+      </article>
+
+      <article class="proc-card rv" style="--pc:var(--molten);--d:.19s">
+        <span class="proc-tag">SMAW · FLUX-COATED ROD</span>
+        <h3>Stick</h3>
+        <p class="proc-sub">Wind-proof &amp; field-ready</p>
+        <div class="proc-svg"><svg viewBox="0 0 280 170">
+          <rect x="60" y="132" width="160" height="20" rx="3" fill="url(#gSteel)"/>
+          <g transform="rotate(32 150 80)">
+            <rect x="138" y="4" width="24" height="34" rx="5" fill="#b3402e" stroke="#7a2a1e"/>
+            <path d="M138 38 h24 l-4 12 h-16 Z" fill="#2b323d"/>
+            <line x1="150" y1="50" x2="150" y2="118" stroke="#8a94a2" stroke-width="5"/>
+            <line x1="150" y1="50" x2="150" y2="118" stroke="#5c6570" stroke-width="5" stroke-dasharray="3 5"/>
+          </g>
+          <path d="M104 128 q30 -12 62 0 l-4 8 h-54 Z" fill="url(#gMolten)"/>
+          <path d="M100 126 q34 -14 70 0" stroke="#3d3128" stroke-width="5" fill="none" opacity=".85"/>
+          <circle cx="128" cy="122" r="13" fill="url(#gArc)"/>
+          <path d="M96 112 l-9 -6 M160 112 l9 -6" stroke="#ffc857" stroke-width="1.6" stroke-linecap="round"/>
+          <text x="184" y="44" font-family="IBM Plex Mono,monospace" font-size="9" fill="#ff9e3d">E7018</text>
+          <text x="184" y="120" font-family="IBM Plex Mono,monospace" font-size="9" fill="#6d7a8a">slag cover</text>
+        </svg></div>
+        <div class="proc-rows">
+          <div><span>Polarity</span><b>DCEP (most rods)</b></div>
+          <div><span>Shielding</span><b>Flux — none needed</b></div>
+          <div><span>Current</span><b>40–300 A</b></div>
+          <div><span>Deposition</span><b>1–3 kg/h</b></div>
+        </div>
+        <div class="skill">Skill floor <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="tags"><span class="tag">Structural</span><span class="tag">Farm &amp; field</span><span class="tag">Dirty steel</span><span class="tag">Windy sites</span></div>
+        <button class="btn btn-sm btn-load" data-proc="stick">Load settings →</button>
+      </article>
+
+      <article class="proc-card rv" style="--pc:var(--fcaw);--d:.26s">
+        <span class="proc-tag">FCAW · TUBULAR WIRE</span>
+        <h3>Flux-Cored</h3>
+        <p class="proc-sub">MIG speed, stick grit</p>
+        <div class="proc-svg"><svg viewBox="0 0 280 170">
+          <rect x="60" y="132" width="160" height="20" rx="3" fill="url(#gSteel)"/>
+          <rect x="120" y="16" width="40" height="52" rx="7" fill="url(#gSteelV)" stroke="#39434f"/>
+          <path d="M124 68 L156 68 L150 98 L130 98 Z" fill="#2b323d" stroke="#39434f"/>
+          <line x1="140" y1="92" x2="140" y2="126" stroke="#d7dde4" stroke-width="3"/>
+          <ellipse cx="140" cy="132" rx="22" ry="6" fill="url(#gMolten)"/>
+          <path d="M116 129 q24 -10 48 0" stroke="#3d3128" stroke-width="4" fill="none" opacity=".8"/>
+          <circle cx="140" cy="125" r="14" fill="url(#gArc)"/>
+          <circle cx="222" cy="52" r="24" fill="#1c222b" stroke="#39434f" stroke-width="2"/>
+          <circle cx="222" cy="52" r="15" fill="none" stroke="#d7dde4" stroke-width="5"/>
+          <circle cx="222" cy="52" r="8" fill="#7fe08a" opacity=".5"/>
+          <circle cx="219" cy="50" r="1.6" fill="#cfe8d2"/><circle cx="225" cy="54" r="1.6" fill="#cfe8d2"/><circle cx="223" cy="48" r="1.4" fill="#cfe8d2"/>
+          <text x="196" y="94" font-family="IBM Plex Mono,monospace" font-size="9" fill="#7fe08a">flux core</text>
+        </svg></div>
+        <div class="proc-rows">
+          <div><span>Polarity</span><b>DCEN self · DCEP dual</b></div>
+          <div><span>Shielding</span><b>Self or CO₂ dual</b></div>
+          <div><span>Current</span><b>60–350 A</b></div>
+          <div><span>Deposition</span><b>4–12 kg/h</b></div>
+        </div>
+        <div class="skill">Skill floor <i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="tags"><span class="tag">Heavy plate</span><span class="tag">Outdoors</span><span class="tag">Shipbuilding</span></div>
+        <button class="btn btn-sm btn-load" data-proc="fcaw">Load settings →</button>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="tintline" aria-hidden="true"></div>
+
+<!-- ============ ARC LAB ============ -->
+<section id="lab" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="num-chip">02 · Arc Lab</span>
+      <h2>Run a bead. Read the metal.</h2>
+      <p>A live multi-process sandbox on a 160&nbsp;mm coupon — MIG, TIG, Stick or Flux-cored. Every slider changes the arc <em>as it burns</em> — watch heat input carve penetration, starve the gas and see porosity bloom, or outrun the puddle and cut an undercut. The verdict engine grades each pass like a bend test would.</p>
+    </div>
+    <div class="lab-grid">
+      <div class="rv">
+        <div class="proc-tabs" role="group" aria-label="Simulation process">
+          <button class="proc-tab on" data-proc="mig" aria-pressed="true">MIG (GMAW)</button>
+          <button class="proc-tab" data-proc="tig" aria-pressed="false">TIG (GTAW)</button>
+          <button class="proc-tab" data-proc="stick" aria-pressed="false">Stick (SMAW)</button>
+          <button class="proc-tab" data-proc="fcaw" aria-pressed="false">Flux-cored (FCAW)</button>
+        </div>
+        <div class="stage">
+          <canvas id="labCanvas"></canvas>
+          <div class="stage-badge" id="stageBadge">COUPON · 160 mm · GMAW SIM · LIVE</div>
+        </div>
+        <div class="readouts">
+          <div class="ro gauge">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#2a323e" stroke-width="6"/>
+              <circle id="gaugeArc" cx="32" cy="32" r="26" fill="none" stroke="#5ede7c" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="16" transform="rotate(-90 32 32)" style="transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1),stroke .4s"/>
+            </svg>
+            <div class="g-txt"><b id="scoreVal">92</b><label>Weld score</label></div>
+          </div>
+          <div class="ro"><label>Arc energy</label><b><span id="roHeat">0.63</span> <small>kJ/mm</small></b><small id="roHeatNet" class="ro-net">net 0.50 kJ/mm · η 0.8</small></div>
+          <div class="ro"><label>Bead width</label><b><span id="roWidth">4.7</span> <small>mm</small></b></div>
+          <div class="ro"><label>Penetration</label><b><span id="roPen">2.6</span> <small id="roPenOf">/ 3.0 mm</small></b></div>
+          <div class="ro verdict">
+            <span id="verdictChip" class="ok"><span class="vd"></span><span id="verdictTxt">Sound weld</span></span>
+            <div id="issueTags"></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls rv" style="--d:.1s" aria-label="Arc Lab controls">
+        <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg> Torch controls</h3>
+
+        <div class="preset-row" id="presetRow" role="group" aria-label="Diagnostic failure presets"></div>
+        <p class="preset-hint" id="presetHint" hidden></p>
+
+        <div class="ctl-group"><span class="g-title">Arc power</span>
+          <div class="ctl"><div class="lrow"><label for="ctlA" id="lblA">Amperage</label><output id="valA" for="ctlA">150 A</output></div>
+            <input type="range" id="ctlA" min="40" max="320" step="1" value="150"></div>
+          <div class="ctl" id="fieldV"><div class="lrow"><label for="ctlV">Arc voltage</label><output id="valV" for="ctlV">21.0 V</output></div>
+            <input type="range" id="ctlV" min="12" max="36" step="0.5" value="21"></div>
+          <div class="ctl" id="fieldArc" style="display:none"><div class="lrow"><label for="ctlArc">Arc length</label><output id="valArc" for="ctlArc">2.5 mm</output></div>
+            <input type="range" id="ctlArc" min="1.5" max="4" step="0.1" value="2.5"></div>
+        </div>
+
+        <div class="ctl-group"><span class="g-title">Motion</span>
+          <div class="ctl"><div class="lrow"><label for="ctlS">Travel speed</label><output id="valS" for="ctlS">300 mm/min</output></div>
+            <input type="range" id="ctlS" min="60" max="600" step="5" value="300"></div>
+          <div class="ctl" id="fieldDab" style="display:none"><div class="lrow"><label for="ctlDab">Filler dab rate</label><output id="valDab" for="ctlDab">60 dabs/min</output></div>
+            <input type="range" id="ctlDab" min="20" max="120" step="5" value="60"></div>
+          <div class="ctl"><div class="lrow"><label for="ctlAng" id="lblAng">Torch drag angle</label><output id="valAng" for="ctlAng">12°</output></div>
+            <input type="range" id="ctlAng" min="0" max="45" step="1" value="12"></div>
+        </div>
+
+        <div class="ctl-group"><span class="g-title">Shield &amp; stock</span>
+          <div class="ctl" id="fieldG"><div class="lrow"><label for="ctlG" id="lblG">Gas flow</label><output id="valG" for="ctlG">14.0 L/min</output></div>
+            <input type="range" id="ctlG" min="0" max="25" step="0.5" value="14"></div>
+          <div class="ctl"><div class="lrow"><label for="ctlT">Plate thickness</label><output id="valT" for="ctlT">3.0 mm</output></div>
+            <input type="range" id="ctlT" min="1.5" max="12" step="0.5" value="3"></div>
+          <div class="sel-row">
+            <div class="ctl"><div class="lrow"><label for="ctlMat">Material</label></div>
+              <select id="ctlMat"><option value="mild">Mild steel</option><option value="stainless">Stainless 304</option><option value="aluminum">Aluminum 5052</option></select></div>
+            <div class="ctl" id="fieldDia"><div class="lrow"><label for="ctlDia" id="lblDia">Wire Ø</label></div>
+              <select id="ctlDia"><option value="0.8">0.8 mm</option><option value="1.0" selected>1.0 mm</option><option value="1.2">1.2 mm</option></select></div>
+            <div class="ctl" id="fieldVar" style="display:none"><div class="lrow"><label for="ctlVar">FCAW variant</label></div>
+              <select id="ctlVar"><option value="dual" selected>Dual-shield</option><option value="self">Self-shielded</option></select></div>
+          </div>
+        </div>
+
+        <div class="ctl-group"><span class="g-title">Visuals</span>
+          <div class="ctl"><div class="lrow"><label for="ctlSpark">Spark amount</label><output id="valSpark" for="ctlSpark">65%</output></div>
+            <input type="range" id="ctlSpark" min="0" max="100" step="1" value="65"></div>
+          <div class="ctl"><div class="lrow"><label for="ctlGlow">Arc glow</label><output id="valGlow" for="ctlGlow">70%</output></div>
+            <input type="range" id="ctlGlow" min="0" max="100" step="1" value="70"></div>
+          <div class="switchrow"><span>Heat-tint colors</span><label class="switch"><input type="checkbox" id="tglTint" checked><span class="knob"></span></label></div>
+          <div class="switchrow"><span>Grid &amp; mm ruler</span><label class="switch"><input type="checkbox" id="tglGuides" checked><span class="knob"></span></label></div>
+          <div class="switchrow"><span>Slow motion ×0.35</span><label class="switch"><input type="checkbox" id="tglSlow"><span class="knob"></span></label></div>
+        </div>
+
+        <div class="ctl-actions">
+          <button class="btn-ctl hot" id="btnPause">⏸ Pause arc</button>
+          <button class="btn-ctl" id="btnReset">↺ Reset all</button>
+          <button class="btn-ctl" id="btnRand">⚄ Randomize</button>
+          <button class="btn-ctl" id="btnSlag" style="display:none">⛏ Chip slag</button>
+          <button class="btn-ctl cool" id="btnExport">⤓ Export PNG</button>
+        </div>
+        <p class="lab-note"><b>Rule of thumb:</b> arc energy = V × A × 60 ÷ travel (mm/min) ÷ 1000; net heat input ≈ η × that (η = 0.8 MIG/Stick, 0.82 FCAW, 0.6 TIG). Keep net heat input near <b>0.05 + 0.15 × thickness</b> kJ/mm for full fusion without burn-through. The Calculator lands a touch below this target (≈0.40 vs 0.50 kJ/mm at 3 mm) — deliberately conservative for a butt joint, trading a little penetration for burn-through margin.</p>
+      </aside>
+    </div>
+
+    <div class="chart-card rv">
+      <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg> Heat input × thickness — where your pass sits</h3>
+      <div class="chart-flex">
+        <div id="hiChart" class="chart-plot"></div>
+        <ul id="hiLegend" class="chart-legend"></ul>
+      </div>
+      <p class="chart-note">The healthy band scales with plate thickness and material (target = 0.05 + 0.15 × t, × material factor). Zones are hue-coded <em>and</em> pattern-filled <em>and</em> direct-labelled so they stay separable without colour vision. The live dot is your current Arc Lab pass.</p>
+    </div>
+  </div>
+</section>
+
+<div class="tintline" aria-hidden="true"></div>
+
+<!-- ============ CALCULATOR ============ -->
+<section id="calculator" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="num-chip">03 · Parameter calculator</span>
+      <h2>From thickness to torch settings.</h2>
+      <p>Baseline settings derived from industry rules of thumb — 1&nbsp;A per 0.001″ for TIG, diameter-matched rods for stick, position derates for out-of-position work. Treat them as a starting arc, then let the puddle tell the truth.</p>
+    </div>
+    <div class="calc-grid">
+      <form class="calc-form rv" id="calcForm" onsubmit="return false">
+        <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h8"/></svg> Job setup</h3>
+        <div class="f-field"><label id="lblProcess">Process</label>
+          <div class="seg" id="segProcess" role="group" aria-labelledby="lblProcess">
+            <button type="button" data-v="mig" class="on">MIG</button><button type="button" data-v="tig">TIG</button>
+            <button type="button" data-v="stick">Stick</button><button type="button" data-v="fcaw">FCAW</button>
+          </div></div>
+        <div class="f-field"><label id="lblMaterial">Material</label>
+          <div class="seg cool" id="segMaterial" role="group" aria-labelledby="lblMaterial">
+            <button type="button" data-v="mild" class="on">Mild steel</button><button type="button" data-v="stainless">Stainless</button><button type="button" data-v="aluminum">Aluminum</button>
+          </div></div>
+        <div class="f-field"><label for="calcThk">Thickness</label>
+          <div class="thk-row">
+            <input type="range" id="calcThk" min="0.8" max="12" step="0.1" value="3">
+            <span class="thk-val" id="thkVal">3.0 mm</span>
+            <div class="unit-mini" id="unitMini" role="group" aria-label="Thickness unit"><button type="button" data-u="mm" class="on">mm</button><button type="button" data-u="in">in</button></div>
+          </div></div>
+        <div class="f-field" id="wireField"><label id="lblWire">Wire diameter</label>
+          <div class="seg cool" id="segWire" role="group" aria-labelledby="lblWire">
+            <button type="button" data-v="0.8">0.8 mm</button><button type="button" data-v="1.0" class="on">1.0 mm</button><button type="button" data-v="1.2">1.2 mm</button>
+          </div></div>
+        <div class="f-field"><label for="calcJoint">Joint</label>
+          <select id="calcJoint"><option value="butt">Butt joint</option><option value="fillet">Fillet / Tee</option><option value="lap">Lap joint</option><option value="edge">Edge joint</option></select></div>
+        <div class="f-field"><label for="calcPos">Position</label>
+          <select id="calcPos"><option value="flat">Flat — 1G / 1F</option><option value="horiz">Horizontal — 2G / 2F</option><option value="vert">Vertical-up — 3G</option><option value="over">Overhead — 4G</option></select></div>
+        <div class="calc-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnCopy">⧉ Copy settings</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSend">Send to Arc Lab →</button>
+        </div>
+      </form>
+
+      <div class="calc-out rv" style="--d:.1s">
+        <div class="spec-grid">
+          <div class="spec" id="specAmps"><label>Amperage</label><b id="outAmps">118–148 A</b><small id="outAmpsNote">DCEP · short-circuit / spray</small></div>
+          <div class="spec" id="specVolts"><label>Voltage</label><b id="outVolts">19–22 V</b><small>arc length reference</small></div>
+          <div class="spec" id="specTravel"><label>Travel speed</label><b><span id="outTravel">330</span> mm/min</b><small id="outTravelNote">≈ 13 in/min</small></div>
+          <div class="spec cool" id="specWfs"><label>Wire feed</label><b><span id="outWfs">5.1</span> m/min</b><small id="outWfsNote">≈ 200 ipm · Ø1.0 mm</small></div>
+          <div class="spec cool" id="specGas"><label>Shielding gas</label><b id="outGas">C25</b><small id="outGasNote">75% Ar / 25% CO₂ · 12–16 L/min</small></div>
+          <div class="spec cool" id="specPol"><label>Polarity</label><b id="outPol">DCEP</b><small id="outPolNote">electrode positive</small></div>
+          <div class="spec" id="specFiller"><label>Filler / electrode</label><b id="outFiller">ER70S-6</b><small id="outFillerNote">copper-coated solid wire</small></div>
+          <div class="spec" id="specShade"><label>Lens shade</label><b id="outShade">#12 (min #10)</b><small>comfort · AWS Z49.1 minimum</small></div>
+          <div class="spec" id="specHeat"><label>Heat input · η <span id="outEta">0.8</span></label><b><span id="outHeat">0.40</span> kJ/mm</b><small id="outHeatNote">arc energy 0.50 · target ≈ 0.50 for 3.0 mm</small></div>
+        </div>
+        <div class="notes-box">
+          <h4>Technique notes</h4>
+          <ul id="calcNotes"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tintline" aria-hidden="true"></div>
+
+<!-- ============ JOINTS & POSITIONS ============ -->
+<section id="joints" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="num-chip">04 · Joints &amp; positions</span>
+      <h2>Geometry decides the weld.</h2>
+      <p>Prep the joint for the thickness, then respect gravity. Click through the five standard joints and the plate &amp; pipe positions — each with prep specs and the adjustment that keeps the puddle under control.</p>
+    </div>
+    <div class="jp-grid">
+      <div class="jp-panel rv">
+        <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17h8V7h10M3 21h18"/></svg> Joint design</h3>
+        <div class="tabrow" id="jointTabs" role="tablist" aria-label="Joint design"></div>
+        <div id="jointPanel" role="tabpanel" aria-labelledby="joint-tab-butt">
+          <div class="jp-stage" id="jointStage"></div>
+          <div class="jp-info" id="jointInfo"></div>
+        </div>
+      </div>
+      <div class="jp-panel pos rv" style="--d:.1s">
+        <h3><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg> Weld positions</h3>
+        <div class="tabrow" id="posTabs" role="tablist" aria-label="Weld positions"></div>
+        <div id="posPanel" role="tabpanel" aria-labelledby="pos-tab-1G">
+          <div class="jp-stage" id="posStage"></div>
+          <div class="jp-info" id="posInfo"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tintline" aria-hidden="true"></div>
+
+<!-- ============ DEFECTS ============ -->
+<section id="defects" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="num-chip">05 · Defect clinic</span>
+      <h2>Read the bead. Fix the cause.</h2>
+      <p>Every flaw is a message from the arc. Search the clinic, open a card, and work the fix list top-to-bottom — causes are ordered by how often they're the culprit in the shop.</p>
+    </div>
+    <div class="def-toolbar rv">
+      <div class="searchbox">
+        <svg class="s-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="defSearch" placeholder="Search defects, causes, fixes… e.g. porosity, gas, undercut" aria-label="Search defects">
+        <button class="s-clear" id="defClear" aria-label="Clear search">✕</button>
+      </div>
+      <span id="defCount">8 / 8 shown</span>
+    </div>
+    <div class="def-grid" id="defGrid"></div>
+    <div id="defEmpty"><b>No defects match that search.</b>Try “gas”, “crack”, “speed” — or clear the filter.<br><br><button class="btn btn-ghost btn-sm" id="defReset">Clear search</button></div>
+  </div>
+</section>
+
+<div class="tintline" aria-hidden="true"></div>
+
+<!-- ============ SAFETY ============ -->
+<section id="safety" class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="num-chip">06 · Safety</span>
+      <h2>Arc flash doesn't forgive.</h2>
+      <p>UV at welding intensity burns corneas in seconds and skin in minutes. Match your lens shade to the current, run the pre-weld checklist, and treat fumes and fire as seriously as the flash itself.</p>
+    </div>
+    <div class="safe-grid">
+      <div class="jp-panel rv">
+        <h3 style="color:var(--success)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg> Lens shade guide</h3>
+        <table class="shade-table">
+          <thead><tr><th>Process</th><th>Current</th><th>Min. shade</th><th>Comfort shade</th></tr></thead>
+          <tbody>
+            <tr><td rowspan="3">MIG / FCAW</td><td>&lt; 100 A</td><td>#7–8</td><td><span class="shade-pill" style="background:#12261a"></span>#10–11</td></tr>
+            <tr><td>100–200 A</td><td>#9–10</td><td><span class="shade-pill" style="background:#0d1d13"></span>#11–12</td></tr>
+            <tr><td>200–350 A</td><td>#11–13</td><td><span class="shade-pill" style="background:#091509"></span>#13–15</td></tr>
+            <tr><td rowspan="3">TIG</td><td>&lt; 50 A</td><td>#8</td><td><span class="shade-pill" style="background:#1b3322"></span>#10</td></tr>
+            <tr><td>50–150 A</td><td>#8</td><td><span class="shade-pill" style="background:#1b3322"></span>#10</td></tr>
+            <tr><td>150–300 A</td><td>#10</td><td><span class="shade-pill" style="background:#0d1d13"></span>#12</td></tr>
+            <tr><td rowspan="3">Stick</td><td>60–160 A</td><td>#8</td><td><span class="shade-pill" style="background:#0d1d13"></span>#10</td></tr>
+            <tr><td>160–250 A</td><td>#10</td><td><span class="shade-pill" style="background:#091509"></span>#12</td></tr>
+            <tr><td>250–300 A</td><td>#11</td><td><span class="shade-pill" style="background:#091509"></span>#14</td></tr>
+            <tr><td>Oxy-fuel cut</td><td>medium</td><td>#4</td><td><span class="shade-pill" style="background:#2e4a35"></span>#5</td></tr>
+          </tbody>
+        </table>
+        <p class="shade-note">Minimums per AWS Z49.1 Table 1; comfort shades are starting suggestions — stay darker if the arc still glares.</p>
+      </div>
+      <div class="ppe-panel rv" style="--d:.1s">
+        <div class="ppe-top">
+          <div class="ppe-ring">
+            <svg width="74" height="74" viewBox="0 0 74 74">
+              <circle cx="37" cy="37" r="30" fill="none" stroke="#2a323e" stroke-width="6"/>
+              <circle id="ppeArc" cx="37" cy="37" r="30" fill="none" stroke="#5ede7c" stroke-width="6" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" style="transition:stroke-dashoffset .5s cubic-bezier(.2,.7,.2,1)"/>
+            </svg>
+            <span class="pr-txt" id="ppePct">0%</span>
+          </div>
+          <div><h3>Pre-weld check</h3><span id="ppeStatus">0 / 9 — gear up before you strike</span></div>
+        </div>
+        <div class="ppe-list" id="ppeList"></div>
+      </div>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card rv" style="--d:.05s">
+        <div class="r-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></svg></div>
+        <h4>Fumes &amp; ventilation</h4>
+        <p>Local extraction at the arc, always. <b>Galvanized zinc</b> causes metal-fume fever; <b>stainless fumes carry Cr⁶⁺</b>. Never weld degreased parts until solvent is fully gone — chlorinated vapor + UV = phosgene.</p>
+      </div>
+      <div class="rule-card rv" style="--d:.12s">
+        <div class="r-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-7 0-3-2-5.5-3.5-7C14 6.5 13 4.5 13 2c-3 2-4.5 4.5-4.5 7C7 8 6.5 6.8 6.5 5.5 5 7.5 5 9.5 5 11c0 4.3 3 11 7 11z"/></svg></div>
+        <h4>Fire watch</h4>
+        <p>Spatter flies <b>up to 11 m</b> and smolders unseen. Clear combustibles, shield what you can't move, keep an extinguisher at hand — and hold a <b>30-minute fire watch</b> after the last arc.</p>
+      </div>
+      <div class="rule-card rv" style="--d:.19s">
+        <div class="r-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="6" width="8" height="16" rx="4"/><path d="M10 6V4h4v2M12 2v2"/></svg></div>
+        <h4>Cylinders</h4>
+        <p>Chain every bottle upright, cap on when moving. <b>Crack the valve</b> before fitting the regulator, stand aside when opening, and never let oil or grease touch oxygen fittings.</p>
+      </div>
+      <div class="rule-card rv" style="--d:.26s">
+        <div class="r-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h4>Shock &amp; arc-eye</h4>
+        <p>Dry gloves, dry floor, insulated stinger. Never coil the work lead around your body. Warn bystanders before striking — <b>"eyes!"</b> — because arc-eye feels like sand under the lids hours later.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#hero"><svg width="24" height="24" viewBox="0 0 26 26" fill="none"><path d="M4 20 L14 6 L17 9 L9 21 Z" fill="url(#gSteelV)"/><path d="M17 9 L21 5" stroke="#e8a06a" stroke-width="2.4" stroke-linecap="round"/><path d="M22 3 l1.2 2.6L26 6.8l-2.6 1.2L22 10.6 20.8 8 18.2 6.8 20.8 5.6Z" fill="#ffc857"/></svg>ARC<em>GUIDE</em></a>
+        <p>Built for the shop floor. These are starting parameters — your WPS, filler datasheet and a test coupon always overrule the internet.</p>
+      </div>
+      <div class="foot-links">
+        <div><h3 class="foot-h">Manual</h3><a href="#processes">Processes</a><a href="#lab">Arc Lab</a><a href="#calculator">Calculator</a><button class="foot-linkbtn" id="btnOfflineFoot">⤓ Save Offline Manual</button></div>
+        <div><h3 class="foot-h">Reference</h3><a href="#joints">Joints &amp; positions</a><a href="#defects">Defect clinic</a><a href="#safety">Safety &amp; shades</a></div>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 ArcGuide · Rev 2026.1</span>
+      <span>Hot metal looks exactly like cold metal. Handle accordingly.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* AG-040: pristine source snapshot captured before any DOM mutation — offline fallback when fetch is blocked (file://) */
+const CLEAN_SOURCE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- toasts ---------- */
+const toastBox=$('#toasts');
+function toast(msg,kind){
+  while(toastBox.children.length>=3)toastBox.firstChild.remove();
+  const t=document.createElement('div');t.className='toast'+(kind?' '+kind:'');t.textContent=msg;
+  toastBox.appendChild(t);requestAnimationFrame(()=>t.classList.add('show'));
+  setTimeout(()=>{t.classList.remove('show');setTimeout(()=>t.remove(),400);},2800);
+}
+
+/* ---------- nav / scroll ---------- */
+const nav=$('#nav'),progress=$('#progress'),toTop=$('#toTop');
+const menuBtn=$('#menuBtn'),mobilePanel=$('#mobilePanel');
+function setMenu(open){
+  mobilePanel.classList.toggle('open',open);
+  menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'✕':'☰';
+}
+menuBtn.addEventListener('click',()=>setMenu(!mobilePanel.classList.contains('open')));
+mobilePanel.addEventListener('click',e=>{if(e.target.tagName==='A')setMenu(false);});
+const deskMQ=matchMedia('(min-width:961px)');   /* AG-012: close across the breakpoint */
+if(deskMQ.addEventListener)deskMQ.addEventListener('change',e=>{if(e.matches)setMenu(false);});
+else deskMQ.addListener(e=>{if(e.matches)setMenu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobilePanel.classList.contains('open')){setMenu(false);menuBtn.focus();}});
+document.addEventListener('click',e=>{
+  if(mobilePanel.classList.contains('open')&&!mobilePanel.contains(e.target)&&!menuBtn.contains(e.target))setMenu(false);
+});
+toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduced?'auto':'smooth'}));
+let scrollTick=false;
+function onScroll(){
+  if(scrollTick)return;scrollTick=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(max>0?(y/max)*100:0)+'%';
+    nav.classList.toggle('scrolled',y>8);
+    toTop.classList.toggle('show',y>600);
+    if(!reduced){
+      const b1=$('.blob.b1'),b2=$('.blob.b2'),art=$('.hero-art .parallax');
+      if(y<innerHeight*1.2){
+        if(b1)b1.style.translate='0 '+(y*.14)+'px';   /* AG-013: compositor property, no layout */
+        if(b2)b2.style.translate='0 '+(y*.09)+'px';
+        if(art)art.style.transform='translateY('+(y*.06)+'px)';   /* inner wrapper — .rv keeps its transform */
+      }
+    }
+    scrollTick=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* scrollspy */
+function setActive(id){
+  $$('#navLinks a, #mobilePanel a').forEach(a=>a.classList.toggle('active',!!id&&a.getAttribute('href')==='#'+id));
+}
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)setActive(e.target.id==='hero'?null:e.target.id);});
+},{rootMargin:'-40% 0px -55% 0px'});
+['hero','processes','lab','calculator','joints','defects','safety'].forEach(id=>spy.observe(document.getElementById(id)));
+
+/* reveal */
+const rev=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rev.unobserve(e.target);}});},{threshold:.12});
+$$('.rv').forEach(el=>rev.observe(el));
+
+/* ---------- audio (arc crackle + hum, tied to visible arc) ---------- */
+let audioEnabled=true,audioCtx=null,masterGain=null,noiseGain=null,humGain=null,audioReady=false;
+const soundBtn=$('#soundBtn'),soundLbl=$('#soundLbl');
+function initAudio(){
+  if(audioReady)return;
+  try{
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    masterGain=audioCtx.createGain();masterGain.gain.value=0;masterGain.connect(audioCtx.destination);
+    const len=audioCtx.sampleRate*2,buf=audioCtx.createBuffer(1,len,audioCtx.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(Math.random()<.06?1:.28);
+    const src=audioCtx.createBufferSource();src.buffer=buf;src.loop=true;
+    const bp=audioCtx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=2100;bp.Q.value=.7;
+    noiseGain=audioCtx.createGain();noiseGain.gain.value=0;
+    src.connect(bp);bp.connect(noiseGain);noiseGain.connect(masterGain);src.start();
+    const osc=audioCtx.createOscillator();osc.type='sawtooth';osc.frequency.value=110;
+    const lp=audioCtx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=320;
+    humGain=audioCtx.createGain();humGain.gain.value=0;
+    osc.connect(lp);lp.connect(humGain);humGain.connect(masterGain);osc.start();
+    audioReady=true;
+  }catch(e){audioReady=false;}
+}
+function detachUnlock(){
+  window.removeEventListener('pointerdown',unlockAudio);
+  window.removeEventListener('keydown',unlockAudio);
+}
+function unlockAudio(){
+  initAudio();
+  if(!audioCtx)return;
+  if(audioCtx.state==='running'){detachUnlock();return;}
+  audioCtx.resume().then(()=>{if(audioCtx.state==='running')detachUnlock();}).catch(()=>{});
+}
+window.addEventListener('pointerdown',unlockAudio);
+window.addEventListener('keydown',unlockAudio);
+function refreshSoundUI(){
+  soundBtn.classList.toggle('off',!audioEnabled);
+  soundBtn.setAttribute('aria-pressed',audioEnabled);
+  soundLbl.textContent=audioEnabled?'Arc audio on':'Arc audio off';
+  soundBtn.querySelectorAll('.waves').forEach(p=>p.style.display=audioEnabled?'':'none');
+  soundBtn.querySelectorAll('.mute-x').forEach(p=>p.style.display=audioEnabled?'none':'');
+}
+soundBtn.addEventListener('click',()=>{audioEnabled=!audioEnabled;unlockAudio();refreshSoundUI();toast(audioEnabled?'Arc audio enabled':'All sound muted','cool');});
+refreshSoundUI();
+function updateAudio(running,visible,amps,flick){
+  if(!audioReady||!audioCtx)return;
+  const on=audioEnabled&&running&&visible;
+  const t=audioCtx.currentTime;
+  masterGain.gain.setTargetAtTime(on?.85:0,t,.05);
+  const procCrackle=lab.proc==='tig'?.35:lab.proc==='stick'?1.35:lab.proc==='fcaw'?1.2:1;
+  noiseGain.gain.setTargetAtTime(on?(.028+.11*(amps/320))*flick*procCrackle:0,t,.04);
+  humGain.gain.setTargetAtTime(on?.02+.015*(amps/320):0,t,.08);
+}
+
+/* ---------- helpers ---------- */
+function hexRGB(h){h=h.replace('#','');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
+function mix(c1,c2,t){const a=hexRGB(c1),b=hexRGB(c2);return 'rgb('+Math.round(lerp(a[0],b[0],t))+','+Math.round(lerp(a[1],b[1],t))+','+Math.round(lerp(a[2],b[2],t))+')';}
+function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);}
+function paintRange(input){
+  const p=(input.value-input.min)/(input.max-input.min)*100;
+  input.style.setProperty('--p',p+'%');
+}
+$$('input[type=range]').forEach(r=>{paintRange(r);r.addEventListener('input',()=>paintRange(r));});
+function tween(el,to,dec,suffix){
+  const from=parseFloat(el.dataset.v||el.textContent)||0;
+  el.dataset.v=to;
+  if(el._raf)cancelAnimationFrame(el._raf);
+  const t0=performance.now(),dur=reduced?1:420;
+  function step(now){
+    const k=clamp((now-t0)/dur,0,1),e=1-Math.pow(1-k,3);
+    el.textContent=lerp(from,to,e).toFixed(dec)+(suffix||'');
+    if(k<1)el._raf=requestAnimationFrame(step);
+  }
+  el._raf=requestAnimationFrame(step);
+}
+function pulseAll(els){   /* AG-014: one forced flush for the whole batch, not one per card */
+  els.forEach(el=>el.classList.remove('pulse'));
+  void document.body.offsetWidth;
+  els.forEach(el=>el.classList.add('pulse'));
+}
+/* AG-001: roundRect with an arcTo fallback for engines without it */
+function rr(c,x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);
+  c.beginPath();
+  if(typeof c.roundRect==='function'){c.roundRect(x,y,w,h,r);return;}
+  c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);
+  c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
+}
+
+/* ============================================================
+   ARC LAB
+============================================================ */
+const labDefaults={A:150,V:21,S:300,G:14,ang:12,T:3,mat:'mild',dia:'1.0',spark:65,glow:70,tint:true,guides:true,slow:false,
+  proc:'mig',dab:60,arcLen:2.5,rod:'3.2',fcawVar:'dual'};
+const lab=Object.assign({},labDefaults);
+let labRunning=true,labVisible=true;
+
+/* AG-042: one shared thermal core — process-specific control mappings, physics + renderers */
+const PROCESS_CONFIG={
+  mig:{label:'MIG (GMAW)',short:'GMAW',eta:.8,sparkMul:1,smokeMul:1,slag:null,
+    hasGas:true,hasVoltage:true,hasWire:true,hasDab:false,hasArcLen:false,hasVar:false,
+    angLabel:'Torch drag angle',angMin:0,angMax:45,angSign:1,
+    ampsLabel:'Amperage',gasLabel:'Gas flow',diaLabel:'Wire Ø',diaOpts:['0.8','1.0','1.2'],
+    defaults:{A:150,V:21,S:300,G:14,ang:12,dia:'1.0'}},
+  tig:{label:'TIG (GTAW)',short:'GTAW',eta:.6,sparkMul:0,smokeMul:.3,slag:null,
+    hasGas:true,hasVoltage:false,hasWire:false,hasDab:true,hasArcLen:false,hasVar:false,
+    angLabel:'Torch push angle',angMin:10,angMax:20,angSign:-1,
+    ampsLabel:'Peak amperage',gasLabel:'Pure Ar flow',diaLabel:'Filler Ø',diaOpts:[],
+    defaults:{A:160,V:12,S:150,G:8,ang:15,dab:60}},
+  stick:{label:'Stick (SMAW)',short:'SMAW',eta:.8,sparkMul:1.8,smokeMul:1.4,slag:'thick',
+    hasGas:false,hasVoltage:false,hasWire:true,hasDab:false,hasArcLen:true,hasVar:false,
+    angLabel:'Drag angle (15–30° ideal)',angMin:0,angMax:45,angSign:1,
+    ampsLabel:'Amperage',gasLabel:'Gas flow',diaLabel:'Rod Ø',diaOpts:['2.5','3.2','4.0'],
+    defaults:{A:110,V:26,S:250,G:0,ang:20,arcLen:2.5,rod:'3.2'}},
+  fcaw:{label:'Flux-cored (FCAW)',short:'FCAW',eta:.82,sparkMul:1.5,smokeMul:2.2,slag:'thin',
+    hasGas:'variant',hasVoltage:true,hasWire:true,hasDab:false,hasArcLen:false,hasVar:true,
+    angLabel:'Drag angle (15–25° ideal · negative = push)',angMin:-20,angMax:45,angSign:1,
+    ampsLabel:'Amperage',gasLabel:'Gas flow (CO₂)',diaLabel:'Wire Ø',diaOpts:['0.8','1.0','1.2'],
+    defaults:{A:180,V:24,S:280,G:16,ang:20,dia:'1.2',fcawVar:'dual'}}
+};
+function effectiveVolts(){
+  if(lab.proc==='tig')return clamp(10+lab.A*.02,10,14);   /* TIG: voltage derived from arc length, ~10–14 V */
+  if(lab.proc==='stick')return 20+2.5*lab.arcLen;         /* SMAW: V ≈ 20 + 2.5 × arc length (mm) */
+  return lab.V;
+}
+function gasActive(){
+  const P=PROCESS_CONFIG[lab.proc];
+  return P.hasGas===true||(P.hasGas==='variant'&&lab.fcawVar==='dual');
+}
+function applyProcessUI(){
+  const P=PROCESS_CONFIG[lab.proc];
+  const show=(id,on)=>{const el=document.getElementById(id);if(el)el.style.display=on?'':'none';};
+  show('fieldV',P.hasVoltage);show('fieldDab',P.hasDab);show('fieldArc',P.hasArcLen);
+  show('fieldVar',P.hasVar);show('fieldDia',P.hasWire);show('fieldG',gasActive());
+  const ang=document.getElementById('ctlAng');ang.min=P.angMin;ang.max=P.angMax;
+  lab.ang=clamp(lab.ang,P.angMin,P.angMax);
+  document.getElementById('lblAng').textContent=P.angLabel;
+  document.getElementById('lblA').textContent=P.ampsLabel;
+  document.getElementById('lblG').textContent=P.gasLabel;
+  document.getElementById('lblDia').textContent=P.diaLabel;
+  const dia=document.getElementById('ctlDia');
+  if(P.diaOpts.length){
+    const cur=lab.proc==='stick'?lab.rod:lab.dia;
+    dia.innerHTML=P.diaOpts.map(o=>'<option value="'+o+'">'+o+' mm</option>').join('');
+    dia.value=P.diaOpts.includes(cur)?cur:(P.diaOpts[1]||P.diaOpts[0]);
+    if(lab.proc==='stick')lab.rod=dia.value;else lab.dia=dia.value;
+  }
+  document.getElementById('ctlVar').value=lab.fcawVar;
+  const badge=document.getElementById('stageBadge');
+  if(badge)badge.textContent='COUPON · 160 mm · '+P.short+' SIM · LIVE';
+  const slagBtn=document.getElementById('btnSlag');
+  if(slagBtn)slagBtn.style.display=P.slag?'':'none';
+  $$('.proc-tab').forEach(b=>{const on=b.dataset.proc===lab.proc;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  renderPresets();
+}
+function setProcess(p,opts={}){
+  if(!PROCESS_CONFIG[p])return;
+  lab.proc=p;
+  if(!opts.keep){const D=PROCESS_CONFIG[p].defaults;Object.keys(D).forEach(k=>lab[k]=D[k]);}
+  applyProcessUI();syncControls();clearCoupon();sim.pass=1;setRunning(true);
+  if(!opts.silent)toast(PROCESS_CONFIG[p].label+' simulator loaded — η '+PROCESS_CONFIG[p].eta,'cool');
+}
+
+const matProps={
+  mild:{plate:'#4b545f',plateHi:'#6a7480',bead:'#7c8794',htF:1,penF:1,gasMin:9,tintStops:['#8a4a2a','#b5793f','#8a5fb0','#4f7fc9','#6c7684']},
+  stainless:{plate:'#5c6570',plateHi:'#828c98',bead:'#98a2ae',htF:.8,penF:1.05,gasMin:8,tintStops:['#c9a24a','#b5793f','#9a5fb8','#3f7fd0','#848e9a']},
+  aluminum:{plate:'#7c858e',plateHi:'#a3acb5',bead:'#b9c2cb',htF:1.3,penF:.85,gasMin:11,tintStops:['#9aa2ab','#a7afb8','#b0b8c1','#b6bec7','#bcc4cd']}
+};
+
+function computeMetrics(){
+  const m=matProps[lab.mat],P=PROCESS_CONFIG[lab.proc];
+  const V=effectiveVolts();
+  const H=lab.A*V*60/(lab.S*1000);
+  const Ht=(0.05+0.15*lab.T)*m.htF;
+  const r=(H*P.eta)/Ht;   /* AG-037: score NET heat input; AG-042: η is process-specific */
+  const width=clamp(2.2+lab.A*.018+(V-18)*.12-lab.S*.002,1.5,14)*(lab.proc==='tig'?.8:1);
+  const pen=clamp(lab.T*(0.35+0.42*r)*m.penF,0.2,lab.T*1.2);
+  const issues=[];let score=100;
+  if(gasActive()){
+    const gasMin=lab.proc==='fcaw'?14:lab.proc==='tig'?6:m.gasMin;   /* dual-shield FCAW 14–18; TIG pure Ar runs lean */
+    if(lab.G<4){issues.push({k:'porosity',s:'Severe porosity',sev:3});score-=35;}
+    else if(lab.G<gasMin){
+      if(lab.proc==='tig')issues.push({k:'oxidation',s:'Oxidation / soot',sev:2});
+      else issues.push({k:'porosity',s:'Porosity risk',sev:2});
+      score-=18;
+    }
+  }
+  if(r<0.5){issues.push({k:'cold',s:'Lack of fusion',sev:3});score-=30;}
+  else if(r<0.75){issues.push({k:'cold',s:'Cold bead',sev:1});score-=10;}
+  if(r>2.4&&lab.T<=4.5){issues.push({k:'burn',s:'Burn-through',sev:3});score-=40;}
+  else if(r>1.9){issues.push({k:'hot',s:'Excess heat',sev:2});score-=18;}
+  if(lab.S>420&&r>1.0){issues.push({k:'undercut',s:'Undercut',sev:2});score-=15;}
+  if(lab.proc==='mig'||lab.proc==='fcaw'){
+    if(V>28){issues.push({k:'spatter',s:'Excess spatter',sev:2});score-=12;}
+    else if(V<15){issues.push({k:'spatter',s:'Stubbing / spatter',sev:2});score-=12;}
+  }
+  if(lab.proc==='stick'&&lab.arcLen>3.2){   /* long arc: spatter + atmospheric contamination */
+    issues.push({k:'spatter',s:'Long arc — spatter',sev:2});score-=12;
+    issues.push({k:'porosity',s:'Arc porosity',sev:1});
+  }
+  if(lab.proc==='stick'&&lab.ang<10){issues.push({k:'slag',s:'Slag inclusion',sev:2});score-=15;}
+  if(lab.proc==='fcaw'&&lab.ang<0){issues.push({k:'slag',s:'Slag entrapment — pushing',sev:2});score-=15;}
+  if(lab.proc==='tig'&&lab.A>140&&lab.dab<40){issues.push({k:'undercut',s:'Underfilled / concave',sev:2});score-=15;}
+  if(lab.ang>32){issues.push({k:'angle',s:'Arc wander',sev:1});score-=8;}
+  if(lab.A>250&&lab.dia==='0.8'&&(lab.proc==='mig'||lab.proc==='fcaw')){issues.push({k:'wire',s:'Wire overload',sev:2});score-=10;}
+  score=clamp(Math.round(score),5,100);
+  const worst=issues.slice().sort((a,b)=>b.sev-a.sev)[0];
+  const verdict=worst?worst.s:'Sound weld';
+  const grade=score>=85?'ok':score>=60?'warn':'bad';
+  const spatter=(issues.some(i=>i.k==='spatter')?.75:0)+(issues.some(i=>i.k==='angle')?.35:0)+.15;
+  return {H,Ht,r,width,pen,issues,score,verdict,grade,spatter:clamp(spatter,0,1.2),V,eta:P.eta,
+    keys:issues.map(i=>i.k)};
+}
+let metrics=computeMetrics();
+
+const gaugeArc=$('#gaugeArc'),scoreVal=$('#scoreVal'),verdictChip=$('#verdictChip'),verdictTxt=$('#verdictTxt'),issueTags=$('#issueTags');
+let lastTagKey='';
+function renderReadouts(){
+  metrics=computeMetrics();
+  const C=163.36;
+  gaugeArc.style.strokeDashoffset=C*(1-metrics.score/100);
+  gaugeArc.style.stroke=metrics.grade==='ok'?'#5ede7c':metrics.grade==='warn'?'#ffb020':'#ff4d4d';
+  tween(scoreVal,metrics.score,0);
+  tween($('#roHeat'),metrics.H,2);
+  $('#roHeatNet').textContent='net '+(metrics.H*metrics.eta).toFixed(2)+' kJ/mm · η '+metrics.eta;
+  tween($('#roWidth'),metrics.width,1);
+  tween($('#roPen'),Math.min(metrics.pen,lab.T),1);
+  $('#roPenOf').textContent='/ '+lab.T.toFixed(1)+' mm';
+  verdictChip.className=metrics.grade;verdictTxt.textContent=metrics.verdict;
+  const tagKey=metrics.issues.map(i=>i.k+':'+i.s).join(',')||'sound';
+  if(tagKey!==lastTagKey){   /* AG-032: only rebuild when the issue set actually changes */
+    lastTagKey=tagKey;
+    issueTags.innerHTML='';
+    if(!metrics.issues.length){
+      ['Full penetration','Even ripples','Good shielding'].forEach(s=>{
+        const t=document.createElement('span');t.className='itag good';t.textContent=s;issueTags.appendChild(t);
+      });
+    }else{
+      metrics.issues.forEach(i=>{
+        const t=document.createElement('span');t.className='itag '+(i.sev>=3?'bad':'warn');t.textContent=i.s;issueTags.appendChild(t);
+      });
+    }
+  }
+  renderChart();
+}
+
+/* AG-041: diagnostic failure presets — applyLabState is the single entry point shared
+   by preset pills and the Calculator's Send-to-Arc-Lab transfer (AG-042 extends it per process). */
+const LAB_PRESETS={
+  mig:{
+    sound:{label:'✓ Baseline (Sound)',A:150,V:21,S:300,ang:12,G:14,T:3,
+      hint:'Balanced heat input and shielding coverage.'},
+    porosity:{label:'⚠ Porosity (No Gas)',A:150,V:21,S:300,ang:12,G:2,T:3,
+      hint:'Shielding gas starved — restore flow to prevent atmospheric contamination.'},
+    undercut:{label:'⚠ Undercut (Too Fast / Hot)',A:215,V:25.5,S:520,ang:25,G:14,T:3,
+      hint:'Arc is digging into the toes faster than filler can fill the groove.'},
+    coldLap:{label:'⚠ Cold Lap (Too Cold)',A:85,V:16.5,S:300,ang:10,G:14,T:3,
+      hint:'Insufficient heat input — puddle sits on top without proper root fusion.'},
+    burnThru:{label:'⚠ Burn-Through (Excess Heat)',A:210,V:24,S:150,ang:15,G:14,T:1.5,
+      hint:'Net heat input exceeds thin plate capacity.'}
+  },
+  tig:{
+    sound:{label:'✓ Baseline (Sound)',A:160,S:150,ang:15,G:8,dab:60,T:3,
+      hint:'Balanced heat, pure-Ar coverage and a steady filler dab rhythm.'},
+    oxidation:{label:'⚠ Oxidation (Low Gas)',A:160,S:150,ang:15,G:5,dab:60,T:3,
+      hint:'Pure-Ar flow too low — the puddle oxidizes and soots; restore shielding.'},
+    underfill:{label:'⚠ Underfill (Low Dab)',A:180,S:150,ang:15,G:8,dab:20,T:3,
+      hint:'Too few filler dabs for the current — the bead runs concave / undercut.'},
+    coldLap:{label:'⚠ Cold Lap (Too Cold)',A:70,S:250,ang:15,G:8,dab:60,T:3,
+      hint:'Insufficient heat input — no root fusion on the plate.'},
+    burnThru:{label:'⚠ Burn-Through (Excess Heat)',A:160,S:80,ang:15,G:8,dab:60,T:1.5,
+      hint:'Net heat input exceeds thin plate capacity.'}
+  },
+  stick:{
+    sound:{label:'✓ Baseline (Sound)',A:110,S:250,ang:20,arcLen:2.5,rod:'3.2',T:3,
+      hint:' Tight arc, correct drag angle and matched rod current.'},
+    slagInclusion:{label:'⚠ Slag Inclusion (Low Drag)',A:110,S:250,ang:5,arcLen:2.5,rod:'3.2',T:3,
+      hint:'Drag angle too low — slag outruns the puddle and gets trapped.'},
+    longArc:{label:'⚠ Long Arc (Spatter + Porosity)',A:110,S:250,ang:20,arcLen:3.8,rod:'3.2',T:3,
+      hint:'Arc length too long — spatter blooms and air contaminates the pool.'},
+    coldLap:{label:'⚠ Cold Lap (Too Cold)',A:60,S:310,ang:20,arcLen:2.5,rod:'3.2',T:3,
+      hint:'Current too low for the rod — lack of fusion at the root.'},
+    burnThru:{label:'⚠ Burn-Through (Excess Heat)',A:200,S:120,ang:20,arcLen:2.5,rod:'4.0',T:1.5,
+      hint:'Net heat input exceeds thin plate capacity.'}
+  },
+  fcaw:{
+    sound:{label:'✓ Baseline (Sound)',A:180,V:24,S:280,ang:20,G:16,dia:'1.2',fcawVar:'dual',T:3,
+      hint:'Drag angle, dual-shield coverage and balanced heat input.'},
+    slagEntrapment:{label:'⚠ Slag Entrapment (Pushing)',A:180,V:24,S:280,ang:-10,G:16,dia:'1.2',fcawVar:'dual',T:3,
+      hint:'Pushing flux-cored traps slag ahead of the puddle — use a drag angle.'},
+    porosity:{label:'⚠ Porosity (Low Gas)',A:180,V:24,S:280,ang:20,G:6,dia:'1.2',fcawVar:'dual',T:3,
+      hint:'Dual-shield gas below 14 L/min — porosity risk; restore flow.'},
+    coldLap:{label:'⚠ Cold Lap (Too Cold)',A:90,V:18,S:320,ang:20,G:16,dia:'1.2',fcawVar:'dual',T:3,
+      hint:'Insufficient heat input — lack of fusion at the root.'},
+    burnThru:{label:'⚠ Burn-Through (Excess Heat)',A:220,V:26,S:150,ang:20,G:16,dia:'1.2',fcawVar:'dual',T:1.5,
+      hint:'Net heat input exceeds thin plate capacity.'}
+  }
+};
+function applyLabState(p,opts={}){
+  if(p.proc&&typeof PROCESS_CONFIG!=='undefined'&&PROCESS_CONFIG[p.proc])lab.proc=p.proc;
+  ['A','V','S','G','ang','T','mat','dia','dab','arcLen','rod','fcawVar'].forEach(k=>{if(p[k]!=null)lab[k]=p[k];});
+  if(typeof applyProcessUI==='function')applyProcessUI();
+  syncControls();clearCoupon();sim.pass=1;setRunning(true);
+  if(opts.msg)toast(opts.msg,opts.kind||'ok');
+}
+/* AG-043: the preset pill row is rendered per process; delegation survives re-renders */
+function renderPresets(){
+  const row=document.getElementById('presetRow');if(!row)return;
+  const set=LAB_PRESETS[lab.proc]||{};
+  row.innerHTML=Object.keys(set).map(k=>
+    '<button class="preset" data-preset="'+k+'" aria-pressed="'+(k==='sound'?'true':'false')+'">'+set[k].label+'</button>').join('');
+  const h=document.getElementById('presetHint');if(h)h.hidden=true;
+}
+document.getElementById('presetRow').addEventListener('click',e=>{
+  const b=e.target.closest('.preset');if(!b)return;
+  const set=LAB_PRESETS[lab.proc]||{};const p=set[b.dataset.preset];if(!p)return;
+  const key=b.dataset.preset;
+  applyLabState(Object.assign({proc:lab.proc},p));
+  $$('#presetRow .preset').forEach(x=>x.setAttribute('aria-pressed',x.dataset.preset===key?'true':'false'));
+  const h=$('#presetHint');
+  h.hidden=false;
+  h.innerHTML='<b>Diagnostic challenge · '+p.label.replace(/^[✓⚠]\s*/,'')+'.</b> '+p.hint+' Tune the sliders back to a <b>90+</b> score.';
+  toast(p.label.replace(/^[✓⚠]\s*/,'')+' loaded — read the verdict, then fix it','cool');
+});
+/* AG-044 (closes C-11): live net-heat-input × thickness chart.
+   Seven hues, each zone pattern-filled AND direct-labelled AND luminance-varied so the
+   series stay separable for colour-vision-deficient readers (C-11: 6–8 hues). */
+const CH={x0:48,x1:520,y0:16,y1:262,tMin:1.5,tMax:12,HMax:3};
+const CH_ZONES=[
+  {label:'Lack of fusion',range:'< 0.5×',a:0,b:0.5,hue:'#4fc3ff',pat:'chDiag'},
+  {label:'Cold bead',range:'0.5–0.75×',a:0.5,b:0.75,hue:'#38d6c4',pat:'chDots'},
+  {label:'Sound',range:'0.75–1.9×',a:0.75,b:1.9,hue:'#5ede7c',pat:'chCross'},
+  {label:'Excess heat',range:'1.9–2.4×',a:1.9,b:2.4,hue:'#ffc857',pat:'chHorz'},
+  {label:'Burn-through',range:'> 2.4×',a:2.4,b:99,hue:'#ff4d4d',pat:'chGrid'}
+];
+const CH_TARGET='#b07fe0',CH_POINT='#e8a06a';
+function chX(t){return CH.x0+(t-CH.tMin)/(CH.tMax-CH.tMin)*(CH.x1-CH.x0);}
+function chY(H){return CH.y1-(Math.min(H,CH.HMax)/CH.HMax)*(CH.y1-CH.y0);}
+function chHt(t){return (0.05+0.15*t)*matProps[lab.mat].htF;}
+function chCurve(mult){
+  let d='';
+  for(let t=CH.tMin;t<=CH.tMax+1e-9;t+=0.5){
+    d+=(d?'L':'M')+chX(t).toFixed(1)+' '+chY(chHt(t)*mult).toFixed(1);
+  }
+  return d;
+}
+function chWedge(a,b){
+  let top='',bot='';
+  for(let t=CH.tMin;t<=CH.tMax+1e-9;t+=0.5){top+=(top?'L':'M')+chX(t).toFixed(1)+' '+chY(Math.min(chHt(t)*b,CH.HMax)).toFixed(1);}
+  for(let t=CH.tMax;t>=CH.tMin-1e-9;t-=0.5){bot+='L'+chX(t).toFixed(1)+' '+chY(chHt(t)*a).toFixed(1);}
+  return top+bot+'Z';
+}
+let chartMat=null,chartRefs=null;
+function renderChart(){
+  const host=document.getElementById('hiChart');if(!host)return;
+  if(chartMat!==lab.mat){
+    chartMat=lab.mat;
+    const defs='<defs>'+
+      '<clipPath id="chClip"><rect x="'+CH.x0+'" y="'+CH.y0+'" width="'+(CH.x1-CH.x0)+'" height="'+(CH.y1-CH.y0)+'"/></clipPath>'+
+      '<pattern id="chDiag" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="6" stroke="rgba(0,0,0,.4)" stroke-width="2.4"/></pattern>'+
+      '<pattern id="chDots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.1" fill="rgba(0,0,0,.4)"/></pattern>'+
+      '<pattern id="chCross" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0l6 6M6 0l-6 6" stroke="rgba(0,0,0,.34)" stroke-width="1.3"/></pattern>'+
+      '<pattern id="chHorz" width="6" height="6" patternUnits="userSpaceOnUse"><line x1="0" y1="3" x2="6" y2="3" stroke="rgba(0,0,0,.4)" stroke-width="2.2"/></pattern>'+
+      '<pattern id="chGrid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6M3 0v6" stroke="rgba(0,0,0,.4)" stroke-width="1.3"/></pattern>'+
+      '</defs>';
+    let axes='<g font-family="IBM Plex Mono,monospace" font-size="9" fill="rgba(148,162,180,.85)">';
+    for(let t=2;t<=12;t+=2){axes+='<line x1="'+chX(t)+'" y1="'+CH.y1+'" x2="'+chX(t)+'" y2="'+(CH.y1+4)+'" stroke="rgba(148,162,180,.4)"/><text x="'+chX(t)+'" y="'+(CH.y1+16)+'" text-anchor="middle">'+t+'</text>';}
+    for(let H=0;H<=3.001;H+=0.5){axes+='<line x1="'+(CH.x0-4)+'" y1="'+chY(H)+'" x2="'+CH.x0+'" y2="'+chY(H)+'" stroke="rgba(148,162,180,.4)"/><text x="'+(CH.x0-7)+'" y="'+(chY(H)+3)+'" text-anchor="end">'+H.toFixed(1)+'</text>';}
+    axes+='<text x="'+((CH.x0+CH.x1)/2)+'" y="'+(CH.y1+30)+'" text-anchor="middle" fill="rgba(148,162,180,.9)">plate thickness (mm)</text>';
+    axes+='<text x="12" y="'+((CH.y0+CH.y1)/2)+'" text-anchor="middle" transform="rotate(-90 12 '+((CH.y0+CH.y1)/2)+')" fill="rgba(148,162,180,.9)">net heat input (kJ/mm)</text>';
+    axes+='<rect x="'+CH.x0+'" y="'+CH.y0+'" width="'+(CH.x1-CH.x0)+'" height="'+(CH.y1-CH.y0)+'" fill="none" stroke="rgba(148,162,180,.25)"/></g>';
+    let wedges='<g clip-path="url(#chClip)">';
+    CH_ZONES.forEach(z=>{const d=chWedge(z.a,z.b);
+      wedges+='<path d="'+d+'" fill="'+z.hue+'" fill-opacity=".2"/><path d="'+d+'" fill="url(#'+z.pat+')"/>';});
+    wedges+='<path d="'+chCurve(1)+'" fill="none" stroke="'+CH_TARGET+'" stroke-width="2" stroke-dasharray="6 4"/>';
+    wedges+='</g>';
+    const point='<g id="chPointG"><circle id="chRing" r="7" fill="none" stroke="#fff" stroke-width="1.6"/><circle id="chPoint" r="4.5" fill="'+CH_POINT+'"/><text id="chPointLbl" font-family="IBM Plex Mono,monospace" font-size="9.5" fill="#fff" text-anchor="middle"></text></g>';
+    host.innerHTML='<svg viewBox="0 0 640 300" role="img" aria-label="Net heat input versus plate thickness for '+lab.mat+'">'+defs+axes+wedges+point+'</svg>';
+    const leg=document.getElementById('hiLegend');
+    if(leg){
+      leg.innerHTML=CH_ZONES.map(z=>
+        '<li><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect width="22" height="14" rx="3" fill="'+z.hue+'" fill-opacity=".55"/><rect width="22" height="14" rx="3" fill="url(#'+z.pat+')"/></svg>'+
+        '<b>'+z.label+'</b><small>'+z.range+'</small></li>').join('')+
+        '<li><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><line x1="1" y1="7" x2="21" y2="7" stroke="'+CH_TARGET+'" stroke-width="2" stroke-dasharray="5 3"/></svg><b>Target</b><small>0.05+0.15×t</small></li>'+
+        '<li><svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><circle cx="11" cy="7" r="4.5" fill="'+CH_POINT+'" stroke="#fff" stroke-width="1.4"/></svg><b>Your pass</b><small>live</small></li>';
+    }
+    chartRefs={pt:document.getElementById('chPoint'),ring:document.getElementById('chRing'),lbl:document.getElementById('chPointLbl')};
+  }
+  if(!chartRefs)return;
+  const H=metrics.H*metrics.eta,t=lab.T;
+  const px=chX(t),py=chY(H);
+  const col=metrics.grade==='ok'?'#5ede7c':metrics.grade==='warn'?'#ffb020':'#ff4d4d';
+  chartRefs.pt.setAttribute('cx',px);chartRefs.pt.setAttribute('cy',py);chartRefs.pt.setAttribute('fill',col);
+  chartRefs.ring.setAttribute('cx',px);chartRefs.ring.setAttribute('cy',py);
+  const ly=Math.max(CH.y0+10,py-12);
+  chartRefs.lbl.setAttribute('x',Math.min(Math.max(px,CH.x0+40),CH.x1-40));chartRefs.lbl.setAttribute('y',ly);
+  chartRefs.lbl.textContent=H.toFixed(2)+' kJ/mm @ '+t.toFixed(1)+' mm';
+}
+/* controls binding */
+const ctlMap=[
+  ['ctlA','A','valA',v=>Math.round(v)+' A',0],
+  ['ctlV','V','valV',v=>(+v).toFixed(1)+' V',0],
+  ['ctlS','S','valS',v=>Math.round(v)+' mm/min',0],
+  ['ctlAng','ang','valAng',v=>Math.round(v)+'°',0],
+  ['ctlG','G','valG',v=>(+v).toFixed(1)+' L/min',0],
+  ['ctlT','T','valT',v=>(+v).toFixed(1)+' mm',0],
+  ['ctlSpark','spark','valSpark',v=>Math.round(v)+'%',0],
+  ['ctlGlow','glow','valGlow',v=>Math.round(v)+'%',0],
+  ['ctlDab','dab','valDab',v=>Math.round(v)+' dabs/min',0],
+  ['ctlArc','arcLen','valArc',v=>(+v).toFixed(1)+' mm',0]
+];
+ctlMap.forEach(([id,key,out,fmt])=>{
+  const el=document.getElementById(id),o=document.getElementById(out);
+  el.addEventListener('input',()=>{lab[key]=+el.value;o.textContent=fmt(el.value);renderReadouts();});
+});
+$('#ctlMat').addEventListener('change',e=>{lab.mat=e.target.value;renderReadouts();});
+$('#ctlDia').addEventListener('change',e=>{if(lab.proc==='stick')lab.rod=e.target.value;else lab.dia=e.target.value;renderReadouts();});
+$('#ctlVar').addEventListener('change',e=>{lab.fcawVar=e.target.value;applyProcessUI();syncControls();clearCoupon();});
+[['tglTint','tint'],['tglGuides','guides'],['tglSlow','slow']].forEach(([id,key])=>{
+  document.getElementById(id).addEventListener('change',e=>{lab[key]=e.target.checked;});
+});
+function syncControls(){
+  ctlMap.forEach(([id,key,out,fmt])=>{
+    const el=document.getElementById(id);el.value=lab[key];paintRange(el);
+    document.getElementById(out).textContent=fmt(lab[key]);
+  });
+  $('#ctlMat').value=lab.mat;$('#ctlDia').value=lab.proc==='stick'?lab.rod:lab.dia;$('#ctlVar').value=lab.fcawVar;
+  $('#tglTint').checked=lab.tint;$('#tglGuides').checked=lab.guides;$('#tglSlow').checked=lab.slow;
+  renderReadouts();
+}
+const btnPause=$('#btnPause');
+function setRunning(run){
+  labRunning=run;
+  btnPause.innerHTML=run?'⏸ Pause arc':'▶ Resume arc';
+  btnPause.classList.toggle('hot',run);
+}
+btnPause.addEventListener('click',()=>{setRunning(!labRunning);toast(labRunning?'Arc resumed':'Arc paused','cool');});
+$('#btnReset').addEventListener('click',()=>{
+  Object.assign(lab,labDefaults);applyProcessUI();syncControls();clearCoupon();sim.pass=1;setRunning(true);
+  toast('Parameters reset · fresh coupon loaded','ok');
+});
+$('#btnRand').addEventListener('click',()=>{
+  const P=PROCESS_CONFIG[lab.proc];
+  lab.A=Math.round(rnd(60,300));lab.S=Math.round(rnd(100,560)/5)*5;
+  lab.ang=Math.round(rnd(P.angMin,P.angMax));lab.T=[1.5,2,3,4,6,8,10][Math.floor(Math.random()*7)];
+  lab.mat=['mild','stainless','aluminum'][Math.floor(Math.random()*3)];
+  if(P.hasVoltage)lab.V=Math.round(rnd(28,68))/2;
+  if(lab.proc==='stick'){lab.arcLen=Math.round(rnd(15,40))/10;lab.rod=['2.5','3.2','4.0'][Math.floor(Math.random()*3)];}
+  else if(lab.proc==='tig'){lab.dab=Math.round(rnd(4,24))*5;lab.G=[0,3,6,8,10,12][Math.floor(Math.random()*6)];}
+  else{
+    lab.G=[0,5,10,14,16,20][Math.floor(Math.random()*6)]+Math.round(rnd(0,4))/2;
+    lab.dia=['0.8','1.0','1.2'][Math.floor(Math.random()*3)];
+    if(lab.proc==='fcaw')lab.fcawVar=Math.random()<.4?'self':'dual';
+  }
+  applyProcessUI();syncControls();clearCoupon();setRunning(true);
+  toast('Parameters randomized — read the verdict','cool');
+});
+
+/* AG-042: process selector + Chip Slag interaction */
+$$('.proc-tab').forEach(b=>b.addEventListener('click',()=>setProcess(b.dataset.proc)));
+$('#btnSlag').addEventListener('click',()=>{
+  if(!PROCESS_CONFIG[lab.proc].slag)return;
+  if(sim.slagChipped){toast('Slag already chipped — reset for a fresh coupon','cool');return;}
+  sim.slagChipped=true;
+  const g=couponGeom();
+  sim.segs.forEach(s=>{
+    if(sim.time-s.born<.7)return;
+    const sx=g.x0+s.mm*g.pxmm;
+    for(let j=0;j<2;j++){
+      if(sim.flakes.length>160)sim.flakes.shift();
+      sim.flakes.push({x:sx+rnd(-6,6),y:g.beadY-2,vx:rnd(-70,70),vy:rnd(-160,-40),rot:rnd(0,6),vr:rnd(-8,8),s:rnd(2.5,5),life:0,max:rnd(.5,.9)});
+    }
+  });
+  toast('Slag chipped — bead revealed','ok');
+});
+/* ---------- lab canvas ---------- */
+const labCanvas=$('#labCanvas'),lctx=labCanvas.getContext('2d');
+let LW=0,LH=0,ldpr=1;
+function sizeLab(){
+  const r=labCanvas.getBoundingClientRect();
+  ldpr=Math.min(window.devicePixelRatio||1,2);
+  LW=Math.max(300,r.width);LH=Math.max(240,r.height);
+  labCanvas.width=Math.round(LW*ldpr);labCanvas.height=Math.round(LH*ldpr);
+  lctx.setTransform(ldpr,0,0,ldpr,0,0);
+}
+new ResizeObserver(()=>{sizeLab();}).observe(labCanvas);
+sizeLab();
+
+const sim={time:0,torchMM:0,pass:1,phase:'weld',phaseT:0,segs:[],marks:[],parts:[],smoke:[],lastDepMM:-99,spawnAcc:0,smokeAcc:0,flick:.85,flickT:0,flickTarget:.9,flash:0,flakes:[],slagChipped:false};
+function couponGeom(){
+  /* AG-007: plate sits higher so ruler labels + HUD keep a reserved bottom band */
+  const x0=40,x1=LW-40,plateTop=LH*.52,plateH=LH*.30;
+  return {x0,x1,plateTop,plateH,beadY:plateTop+plateH*.4,pxmm:(x1-x0)/160};
+}
+function clearCoupon(){
+  sim.segs.length=0;sim.marks.length=0;sim.parts.length=0;sim.smoke.length=0;
+  sim.torchMM=0;sim.lastDepMM=-99;sim.phase='weld';sim.phaseT=0;sim.flash=.3;sim.flakes.length=0;sim.slagChipped=false;
+}
+clearCoupon();
+
+function deposit(g){
+  /* AG-003: segments + marks stored in domain units (mm / plate fraction) */
+  const seg={mm:sim.torchMM,wmm:metrics.width,r:metrics.r,
+    keys:metrics.keys.slice(),born:sim.time,i:sim.segs.length};
+  sim.segs.push(seg);
+  if(seg.keys.includes('spatter')||seg.keys.includes('angle')||seg.keys.includes('oxidation')){
+    const soot=seg.keys.includes('oxidation')&&!seg.keys.includes('spatter');
+    const n=seg.keys.includes('spatter')?3:soot?2:1;
+    for(let j=0;j<n;j++){
+      if(sim.marks.length>140)sim.marks.shift();
+      const a=hash(seg.i*7+j)*Math.PI*2,d=(6+hash(seg.i*13+j)*26);
+      sim.marks.push({mm:seg.mm+Math.cos(a)*d/g.pxmm,dyF:.4+Math.sin(a)*d*.55/g.plateH,r:.8+hash(seg.i*3+j)*1.6,col:soot?'#23262c':'#8a5a34'});
+    }
+  }
+}
+
+function updateLab(dt){
+  const g=couponGeom();
+  const slowF=lab.slow?.35:1;
+  const d=dt*slowF;
+  sim.time+=d;
+  sim.flickT-=dt;
+  if(sim.flickT<=0){sim.flickTarget=rnd(.62,1);sim.flickT=rnd(.03,.09);}
+  sim.flick+=(sim.flickTarget-sim.flick)*Math.min(1,dt*22);
+  if(sim.flash>0)sim.flash=Math.max(0,sim.flash-dt*1.4);
+
+  if(sim.phase==='weld'){
+    sim.torchMM+=(lab.S/60)*d;                       /* AG-003: advance in mm */
+    const depStep=lab.proc==='tig'?clamp(lab.S/Math.max(20,lab.dab),1.2,8):1.5;   /* TIG: one segment per filler dab → stacked dimes */
+    if(sim.torchMM-sim.lastDepMM>=depStep){deposit(g);sim.lastDepMM=sim.torchMM;}
+    if(sim.torchMM>=160){sim.torchMM=160;sim.phase='hold';sim.phaseT=0;}
+    const torchPx=g.x0+sim.torchMM*g.pxmm;
+    /* sparks */
+    const rate=(7+metrics.spatter*42)*(lab.spark/100)*(reduced?.35:1)*PROCESS_CONFIG[lab.proc].sparkMul;
+    sim.spawnAcc+=rate*dt;
+    while(sim.spawnAcc>=1){
+      sim.spawnAcc-=1;
+      if(sim.parts.length<230){
+        const a=rnd(-Math.PI*.92,-Math.PI*.08),sp=rnd(110,420)*(0.6+lab.A/320*.7)*(lab.proc==='stick'?1.45:1);
+        sim.parts.push({x:torchPx,y:g.beadY-5,px:torchPx,py:g.beadY-5,
+          vx:Math.cos(a)*sp*.8+rnd(-40,40),vy:Math.sin(a)*sp,life:0,max:rnd(.35,1.05)});
+      }
+    }
+    /* smoke */
+    sim.smokeAcc+=dt;
+    if(sim.smokeAcc>.45/PROCESS_CONFIG[lab.proc].smokeMul&&sim.smoke.length<(lab.proc==='fcaw'?20:12)&&!reduced){
+      sim.smokeAcc=0;
+      sim.smoke.push({x:torchPx+rnd(-4,4),y:g.beadY-10,r:rnd(4,8),life:0,max:rnd(1.6,2.6),vx:rnd(-6,10)});
+    }
+  }else if(sim.phase==='hold'){
+    sim.phaseT+=d;
+    if(sim.phaseT>1.1){sim.phase='wipe';sim.phaseT=0;}
+  }else if(sim.phase==='wipe'){
+    sim.phaseT+=dt;
+    if(sim.phaseT>.32){sim.pass++;clearCoupon();}
+  }
+  /* particles */
+  for(let i=sim.parts.length-1;i>=0;i--){
+    const p=sim.parts[i];p.life+=d;
+    p.px=p.x;p.py=p.y;p.vy+=760*d;p.x+=p.vx*d;p.y+=p.vy*d;
+    if(p.y>g.plateTop+g.plateH*.9&&p.vy>0){
+      if(Math.random()<.3&&sim.marks.length<140)sim.marks.push({mm:(p.x-g.x0)/g.pxmm,dyF:(clamp(p.y,g.plateTop+4,g.plateTop+g.plateH-4)-g.plateTop)/g.plateH,r:rnd(.6,1.6)});
+      sim.parts.splice(i,1);continue;
+    }
+    if(p.life>p.max)sim.parts.splice(i,1);
+  }
+  for(let i=sim.smoke.length-1;i>=0;i--){
+    const s=sim.smoke[i];s.life+=d;s.y-=22*d;s.x+=s.vx*d;s.r+=9*d;
+    if(s.life>s.max)sim.smoke.splice(i,1);
+  }
+  for(let i=sim.flakes.length-1;i>=0;i--){
+    const f=sim.flakes[i];f.life+=d;f.vy+=640*d;f.x+=f.vx*d;f.y+=f.vy*d;f.rot+=f.vr*d;
+    if(f.life>f.max||f.y>g.plateTop+g.plateH)sim.flakes.splice(i,1);
+  }
+}
+
+const beadLUT=new Map();   /* AG-015: quantised-age colour cache, keyed by material + tint */
+function beadColor(age){
+  const step=Math.min(511,(age*64)|0);
+  const k=lab.mat+'|'+lab.proc+'|'+(lab.tint?1:0)+'|'+step;
+  let col=beadLUT.get(k);
+  if(col)return col;
+  const a=step/64,m=matProps[lab.mat];
+  if(a<.3)col=mix('#fff3d6','#ffb347',a/.3);
+  else if(a<1.4)col=mix('#ffb347','#c33e12',(a-.3)/1.1);
+  else{
+    const t=clamp((a-1.4)/3.2,0,1);
+    if(lab.tint){
+      const stops=(lab.proc==='tig'&&lab.mat==='stainless')?['#e8c34a','#d98e32','#b05fa8','#3f7fd0','#4fae7c']:m.tintStops,f=t*(stops.length-1),i=Math.min(stops.length-2,Math.floor(f));
+      col=mix(stops[i],stops[i+1],f-i);
+    }else col=mix('#8a5a3a',m.bead,t);
+  }
+  if(beadLUT.size>4096)beadLUT.clear();
+  beadLUT.set(k,col);
+  return col;
+}
+
+function drawLab(){
+  const g=couponGeom(),c=lctx,m=matProps[lab.mat];
+  c.clearRect(0,0,LW,LH);
+  /* backdrop */
+  const bg=c.createLinearGradient(0,0,0,LH);
+  bg.addColorStop(0,'#0b0e13');bg.addColorStop(.55,'#10141b');bg.addColorStop(1,'#0a0c10');
+  c.fillStyle=bg;c.fillRect(0,0,LW,LH);
+  /* faint shop grid */
+  if(lab.guides){
+    c.strokeStyle='rgba(79,195,255,.05)';c.lineWidth=1;c.beginPath();
+    for(let x=0;x<LW;x+=28){c.moveTo(x,0);c.lineTo(x,LH);}
+    for(let y=0;y<LH;y+=28){c.moveTo(0,y);c.lineTo(LW,y);}
+    c.stroke();
+  }
+  /* plate */
+  const pg=c.createLinearGradient(0,g.plateTop,0,g.plateTop+g.plateH);
+  pg.addColorStop(0,m.plateHi);pg.addColorStop(.12,m.plate);pg.addColorStop(1,'#2e343c');
+  c.fillStyle=pg;
+  rr(c,g.x0-14,g.plateTop,g.x1-g.x0+28,g.plateH,5);c.fill();
+  c.strokeStyle='rgba(255,255,255,.09)';c.lineWidth=1;
+  c.beginPath();c.moveTo(g.x0-14,g.plateTop+.5);c.lineTo(g.x1+14,g.plateTop+.5);c.stroke();
+  /* brushed lines */
+  c.globalAlpha=.06;c.strokeStyle='#fff';
+  for(let i=0;i<7;i++){const y=g.plateTop+8+i*(g.plateH-14)/7;c.beginPath();c.moveTo(g.x0-10,y);c.lineTo(g.x1+10,y);c.stroke();}
+  c.globalAlpha=1;
+  /* plate front edge */
+  c.fillStyle='#20252c';c.fillRect(g.x0-14,g.plateTop+g.plateH,g.x1-g.x0+28,7);
+  /* ruler */
+  if(lab.guides){
+    c.fillStyle='rgba(148,162,180,.75)';c.strokeStyle='rgba(148,162,180,.4)';c.font='9px "IBM Plex Mono",monospace';c.textAlign='center';
+    c.beginPath();
+    for(let mm=0;mm<=160;mm+=10){
+      const x=g.x0+mm*g.pxmm,maj=mm%40===0;
+      c.moveTo(x,g.plateTop+g.plateH+9);c.lineTo(x,g.plateTop+g.plateH+(maj?17:13));
+      if(maj)c.fillText(mm===160?'160 mm':String(mm),x,g.plateTop+g.plateH+24);
+    }
+    c.stroke();
+    c.setLineDash([4,5]);c.strokeStyle='rgba(255,200,87,.16)';
+    c.beginPath();c.moveTo(g.x0,g.beadY);c.lineTo(g.x1,g.beadY);c.stroke();c.setLineDash([]);
+  }
+  /* spatter marks */
+  sim.marks.forEach(mk=>{c.fillStyle=mk.col||'#8a5a34';c.globalAlpha=.8;c.beginPath();c.arc(g.x0+mk.mm*g.pxmm,g.plateTop+mk.dyF*g.plateH,mk.r,0,7);c.fill();});
+  c.globalAlpha=1;
+  /* HAZ glow + bead */
+  c.save();
+  sim.segs.forEach(s=>{
+    const age=sim.time-s.born;
+    if(age<4){
+      const sx=g.x0+s.mm*g.pxmm,wpx=s.wmm*g.pxmm;
+      const a=(1-age/4)*.22*(lab.glow/100+.3);
+      c.globalCompositeOperation='lighter';
+      const hg=c.createRadialGradient(sx,g.beadY,0,sx,g.beadY,wpx*2.4);
+      hg.addColorStop(0,'rgba(255,120,30,'+a+')');hg.addColorStop(1,'rgba(255,120,30,0)');
+      c.fillStyle=hg;c.beginPath();c.arc(sx,g.beadY,wpx*2.4,0,7);c.fill();
+      c.globalCompositeOperation='source-over';
+    }
+  });
+  sim.segs.forEach(s=>{
+    const age=sim.time-s.born,sx=g.x0+s.mm*g.pxmm,hw=(s.wmm*g.pxmm)/2;
+    c.fillStyle=beadColor(age);
+    c.beginPath();c.ellipse(sx,g.beadY,hw+2.2,hw*.62+1.6,0,0,7);c.fill();
+    /* ripple — TIG stacks dimes, MIG chevrons, stick/FCAW run rougher */
+    c.strokeStyle=age<1.4?'rgba(255,230,180,.55)':'rgba(255,255,255,.16)';
+    c.lineWidth=1.1;
+    if(lab.proc==='tig'){
+      c.beginPath();c.ellipse(sx,g.beadY,hw,hw*.6,0,Math.PI*1.05,Math.PI*1.95);c.stroke();
+      c.beginPath();c.ellipse(sx-hw*.35,g.beadY,hw*.72,hw*.45,0,Math.PI*1.1,Math.PI*1.9);c.stroke();
+    }else{
+      const j=(lab.proc==='stick'||lab.proc==='fcaw')?(hash(s.i*4.3)-.5)*1.6:0;
+      c.beginPath();c.ellipse(sx,g.beadY+j,hw,hw*.55,0,Math.PI*1.15,Math.PI*1.85);c.stroke();
+    }
+    /* defects */
+    if(s.keys.includes('undercut')){
+      c.strokeStyle='rgba(10,12,15,.8)';c.lineWidth=1.4;
+      c.beginPath();c.moveTo(sx-2,g.beadY-hw*.6-1);c.lineTo(sx+2,g.beadY-hw*.6-1);
+      c.moveTo(sx-2,g.beadY+hw*.6+1);c.lineTo(sx+2,g.beadY+hw*.6+1);c.stroke();
+    }
+    if(s.keys.includes('porosity')&&hash(s.i*3.7)>.45){
+      c.fillStyle='rgba(15,17,20,.9)';
+      c.beginPath();c.arc(sx+(hash(s.i)-.5)*hw,g.beadY+(hash(s.i*2)-.5)*hw*.5,1.1+hash(s.i*5)*1.3,0,7);c.fill();
+    }
+    if(s.keys.includes('burn')&&hash(s.i*9.1)>.72){
+      c.fillStyle='#0a0c0f';c.beginPath();c.arc(sx,g.beadY,hw*.55+1.5,0,7);c.fill();
+      c.strokeStyle='rgba(255,110,30,.7)';c.lineWidth=1.2;c.beginPath();c.arc(sx,g.beadY,hw*.55+1.5,0,7);c.stroke();
+    }
+    if(s.keys.includes('cold')){
+      c.strokeStyle='rgba(20,24,30,.5)';c.lineWidth=1;
+      c.beginPath();c.moveTo(sx-hw,g.beadY+hw*.5);c.lineTo(sx+hw,g.beadY+hw*.5);c.stroke();
+    }
+    if(s.keys.includes('slag')&&hash(s.i*6.1)>.4){
+      c.fillStyle='rgba(24,27,32,.85)';
+      c.beginPath();c.ellipse(sx+(hash(s.i*2.2)-.5)*hw,g.beadY+(hash(s.i*3.3)-.5)*hw*.4,hw*.3+1,hw*.18+1,hash(s.i)*3,0,7);c.fill();
+    }
+  });
+  c.restore();
+  /* slag crust — SMAW thick, FCAW thin; Chip Slag reveals the bead (AG-042) */
+  const slagType=PROCESS_CONFIG[lab.proc].slag;
+  if(slagType&&!sim.slagChipped){
+    sim.segs.forEach(s=>{
+      const age=sim.time-s.born;if(age<.7)return;
+      const sx=g.x0+s.mm*g.pxmm,hw=(s.wmm*g.pxmm)/2,thick=slagType==='thick';
+      c.globalAlpha=thick?1:.88;
+      c.fillStyle=thick?'#22262d':'#272c33';
+      c.beginPath();c.ellipse(sx,g.beadY-1,hw+3.2,hw*(thick?.78:.6)+2.2,0,0,7);c.fill();
+      c.fillStyle='#31373f';
+      c.beginPath();c.ellipse(sx-hw*.2,g.beadY-2.4,hw*.62,hw*.3,0,0,7);c.fill();
+      if(age<2.2){c.strokeStyle='rgba(255,110,30,'+((1-age/2.2)*.5)+')';c.lineWidth=1;
+        c.beginPath();c.moveTo(sx-hw*.5,g.beadY-1);c.lineTo(sx+hw*.4,g.beadY-2.6);c.stroke();}
+      c.globalAlpha=1;
+    });
+  }
+  /* chipped slag flakes */
+  sim.flakes.forEach(f=>{
+    const k=1-f.life/f.max;
+    c.save();c.translate(f.x,f.y);c.rotate(f.rot);
+    c.fillStyle='rgba(38,43,51,'+(.9*k)+')';
+    c.fillRect(-f.s/2,-f.s/2,f.s,f.s*.7);
+    c.restore();
+  });
+  /* smoke */
+  sim.smoke.forEach(s=>{
+    const a=(1-s.life/s.max)*(lab.proc==='fcaw'?.13:.07);
+    c.fillStyle='rgba(160,170,185,'+a+')';
+    c.beginPath();c.arc(s.x,s.y,s.r,0,7);c.fill();
+  });
+  /* gas cone + torch + arc while welding */
+  const tipX=g.x0+sim.torchMM*g.pxmm,tipY=g.beadY-5;
+  const active=sim.phase==='weld';
+  if(active&&gasActive()&&lab.G>0){
+    const gw=(10+lab.G*1.15)*(lab.proc==='tig'?.6:1);
+    c.fillStyle='rgba(79,195,255,'+(0.028+lab.G*.003)+')';
+    c.beginPath();c.moveTo(tipX-7,tipY-26);c.lineTo(tipX-gw,g.beadY+3);c.lineTo(tipX+gw,g.beadY+3);c.lineTo(tipX+7,tipY-26);c.closePath();c.fill();
+  }
+  /* torch — process-specific geometry (AG-042) */
+  c.save();c.translate(tipX,tipY);c.rotate(lab.ang*Math.PI/180*PROCESS_CONFIG[lab.proc].angSign);
+  if(lab.proc==='tig'){
+    /* ceramic cup + thin tungsten */
+    c.strokeStyle='#9aa2ad';c.lineWidth=1.6;c.beginPath();c.moveTo(0,-16);c.lineTo(0,-2);c.stroke();
+    const cup=c.createLinearGradient(-8,-44,8,-14);
+    cup.addColorStop(0,'#c9cdd4');cup.addColorStop(.5,'#a7adb7');cup.addColorStop(1,'#8b919c');
+    c.fillStyle=cup;c.beginPath();c.moveTo(-8,-44);c.lineTo(8,-44);c.lineTo(6,-14);c.lineTo(-6,-14);c.closePath();c.fill();
+    c.strokeStyle='#6d7480';c.lineWidth=1;c.stroke();
+    const body=c.createLinearGradient(-7,-96,7,-44);
+    body.addColorStop(0,'#2b323d');body.addColorStop(1,'#1a1f27');
+    c.fillStyle=body;rr(c,-7,-96,14,52,6);c.fill();
+    c.strokeStyle='#39434f';c.stroke();
+    c.strokeStyle='#12151b';c.lineWidth=4;c.beginPath();c.moveTo(0,-96);c.quadraticCurveTo(24,-122,48,-114);c.stroke();
+  }else if(lab.proc==='stick'){
+    /* electrode holder + consumable rod */
+    c.strokeStyle='#b87333';c.lineWidth=3.4;c.beginPath();c.moveTo(0,-40);c.lineTo(0,-2);c.stroke();
+    c.fillStyle='#2a323e';rr(c,-6,-64,12,26,3);c.fill();
+    c.strokeStyle='#4a5561';c.lineWidth=1;c.stroke();
+    const body=c.createLinearGradient(-9,-104,9,-64);
+    body.addColorStop(0,'#3a2f28');body.addColorStop(1,'#241d18');
+    c.fillStyle=body;rr(c,-9,-104,18,42,6);c.fill();
+    c.strokeStyle='#4a3f36';c.stroke();
+    c.strokeStyle='#12151b';c.lineWidth=5;c.beginPath();c.moveTo(0,-104);c.quadraticCurveTo(26,-132,52,-124);c.stroke();
+  }else{
+    /* MIG / FCAW gun */
+    c.strokeStyle='#e8a06a';c.lineWidth=2.4;c.beginPath();c.moveTo(0,-24);c.lineTo(0,-3);c.stroke();
+    const noz=c.createLinearGradient(-9,-58,9,-24);
+    noz.addColorStop(0,'#39434f');noz.addColorStop(.5,'#20262e');noz.addColorStop(1,'#171c22');
+    c.fillStyle=noz;c.beginPath();c.moveTo(-10,-58);c.lineTo(10,-58);c.lineTo(7,-24);c.lineTo(-7,-24);c.closePath();c.fill();
+    c.strokeStyle='#4a5561';c.lineWidth=1;c.stroke();
+    c.fillStyle='#ffc857';c.fillRect(-7,-27,14,2.5);
+    const body=c.createLinearGradient(-11,-108,11,-58);
+    body.addColorStop(0,'#2b323d');body.addColorStop(1,'#1a1f27');
+    c.fillStyle=body;rr(c,-11,-108,22,52,7);c.fill();
+    c.strokeStyle='#39434f';c.stroke();
+    c.strokeStyle='#12151b';c.lineWidth=5;c.beginPath();c.moveTo(0,-108);c.quadraticCurveTo(26,-136,52,-128);c.stroke();
+    c.strokeStyle='#2a323e';c.lineWidth=3;c.beginPath();c.moveTo(0,-108);c.quadraticCurveTo(26,-136,52,-128);c.stroke();
+  }
+  c.restore();
+    /* arc — TIG burns a tight blue-white cone, MIG/FCAW/stick a broader orange cast */
+  if(active){
+    const glow=lab.glow/100,fl=sim.flick,tig=lab.proc==='tig';
+    c.save();c.globalCompositeOperation='lighter';
+    const cast=c.createRadialGradient(tipX,g.beadY,0,tipX,g.beadY,90+glow*90);
+    cast.addColorStop(0,tig?'rgba(170,215,255,'+(.13*fl*(glow+.25))+')':'rgba(255,170,80,'+(.16*fl*(glow+.25))+')');
+    cast.addColorStop(.4,'rgba(120,190,255,'+(.07*fl*(glow+.25))+')');
+    cast.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=cast;c.beginPath();c.ellipse(tipX,g.beadY,(110+glow*90)*(tig?.55:1),(42+glow*30)*(tig?.6:1),0,0,7);c.fill();
+    const coreR=(tig?4:7)+glow*(tig?6:11)*fl;
+    const core=c.createRadialGradient(tipX,tipY+2,0,tipX,tipY+2,coreR);
+    core.addColorStop(0,'rgba(255,255,255,'+(.95*fl)+')');
+    core.addColorStop(.35,tig?'rgba(190,230,255,'+(.85*fl)+')':'rgba(155,226,255,'+(.8*fl)+')');
+    core.addColorStop(1,'rgba(79,195,255,0)');
+    c.fillStyle=core;c.beginPath();c.arc(tipX,tipY+2,coreR,0,7);c.fill();
+    c.strokeStyle='rgba(200,240,255,'+(.7*fl)+')';c.lineWidth=tig?1.1:1.4;
+    c.beginPath();c.moveTo(tipX,tipY-4);c.lineTo(tipX+rnd(-1.5,1.5)*(tig?.5:1),g.beadY);c.stroke();
+    c.restore();
+  }
+    /* sparks */
+  c.save();c.globalCompositeOperation='lighter';c.lineWidth=1.5;c.lineCap='round';
+  sim.parts.forEach(p=>{
+    const k=1-p.life/p.max;
+    c.strokeStyle=k>.6?'rgba(255,220,140,'+(.9*k)+')':k>.3?'rgba(255,140,50,'+(.85*k)+')':'rgba(255,70,30,'+(.7*k)+')';
+    c.beginPath();c.moveTo(p.px,p.py);c.lineTo(p.x,p.y);c.stroke();
+  });
+  c.restore();
+  /* HUD */
+  c.font='10px "IBM Plex Mono",monospace';c.textAlign='left';c.fillStyle='rgba(148,162,180,.9)';
+  c.fillText('PASS '+String(sim.pass).padStart(2,'0')+' · FLAT 1G · '+PROCESS_CONFIG[lab.proc].short+' · '+lab.mat.toUpperCase(),14,LH-12);
+  c.textAlign='right';
+  let hud=Math.round(lab.A)+' A · '+metrics.V.toFixed(1)+' V · '+Math.round(lab.S)+' mm/min';
+  if(lab.proc==='stick')hud+=' · arc '+lab.arcLen.toFixed(1)+' mm · Ø'+lab.rod;
+  else if(lab.proc==='tig')hud+=' · '+Math.round(lab.dab)+' dabs/min';
+  else if(lab.proc==='fcaw')hud+=' · '+(lab.fcawVar==='self'?'self-shielded':'dual-shield');
+  c.fillText(hud,LW-14,LH-12);
+  /* hold stamp */
+  if(sim.phase==='hold'){
+    const col=metrics.grade==='ok'?'#5ede7c':metrics.grade==='warn'?'#ffb020':'#ff4d4d';
+    const msg='PASS COMPLETE — '+metrics.verdict.toUpperCase()+' · '+metrics.score;
+    c.font='600 13px "Chakra Petch",sans-serif';
+    const w=c.measureText(msg).width+34;
+    c.fillStyle='rgba(10,12,15,.85)';c.strokeStyle=col;c.lineWidth=1.4;
+    rr(c,LW/2-w/2,20,w,34,9);c.fill();c.stroke();
+    c.fillStyle=col;c.textAlign='center';c.fillText(msg,LW/2,42);
+  }
+  /* paused */
+  if(!labRunning){
+    c.fillStyle='rgba(8,10,13,.45)';c.fillRect(0,0,LW,LH);
+    c.font='600 15px "Chakra Petch",sans-serif';c.textAlign='center';
+    c.fillStyle='#ffc857';c.fillText('⏸ ARC PAUSED',LW/2,LH/2-8);
+    c.font='10px "IBM Plex Mono",monospace';c.fillStyle='rgba(148,162,180,.9)';
+    c.fillText('adjust parameters · resume to burn',LW/2,LH/2+12);
+  }
+  if(sim.flash>0){c.fillStyle='rgba(255,240,220,'+(sim.flash*.5)+')';c.fillRect(0,0,LW,LH);}
+}
+
+$('#btnExport').addEventListener('click',()=>{
+  try{
+    /* AG-029: composite the frame + a self-describing parameter title block */
+    const pad=96,out=document.createElement('canvas');
+    out.width=labCanvas.width;out.height=labCanvas.height+Math.round(pad*ldpr);
+    const o=out.getContext('2d');
+    o.fillStyle='#0b0d10';o.fillRect(0,0,out.width,out.height);
+    o.setTransform(ldpr,0,0,ldpr,0,0);
+    o.drawImage(labCanvas,0,0,labCanvas.width,labCanvas.height,0,0,LW,LH);
+    o.strokeStyle='#2a323e';o.beginPath();o.moveTo(0,LH+.5);o.lineTo(LW,LH+.5);o.stroke();
+    o.font='600 13px "Chakra Petch",sans-serif';o.fillStyle='#ffc857';o.textAlign='left';
+    o.fillText('ARCGUIDE · PASS '+String(sim.pass).padStart(2,'0')+' · '+lab.mat.toUpperCase()+' · '+PROCESS_CONFIG[lab.proc].short,14,LH+22);
+    o.font='10px "IBM Plex Mono",monospace';o.fillStyle='#a3b0c0';
+    let pl=lab.A+' A · '+metrics.V.toFixed(1)+' V · '+lab.S+' mm/min · plate '+lab.T.toFixed(1)+' mm · angle '+lab.ang+'°';
+    if(lab.proc==='stick')pl+=' · arc '+lab.arcLen.toFixed(1)+' mm · rod Ø'+lab.rod+' mm';
+    else if(lab.proc==='tig')pl+=' · gas '+lab.G.toFixed(1)+' L/min · '+lab.dab+' dabs/min';
+    else pl+=' · gas '+lab.G.toFixed(1)+' L/min · wire Ø'+lab.dia+' mm'+(lab.proc==='fcaw'?' · '+(lab.fcawVar==='self'?'self-shielded':'dual-shield'):'');
+    o.fillText(pl,14,LH+40);
+    o.fillText('arc energy '+metrics.H.toFixed(2)+' kJ/mm · heat input '+(metrics.H*metrics.eta).toFixed(2)+' kJ/mm (η '+metrics.eta+') · score '+metrics.score+' · '+metrics.verdict,14,LH+56);
+    o.fillStyle='#8b98a8';
+    o.fillText('ArcGuide Rev 2026.1 · exported '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC',14,LH+72);
+    const a=document.createElement('a');
+    a.download='arc-lab-pass-'+String(sim.pass).padStart(2,'0')+'.png';
+    a.href=out.toDataURL('image/png');
+    document.body.appendChild(a);a.click();a.remove();
+    toast('Bead snapshot exported with parameter title block','ok');
+  }catch(e){toast('Export failed in this browser','cool');}
+});
+
+const labIO=new IntersectionObserver(es=>{es.forEach(e=>labVisible=e.isIntersecting);},{threshold:.05});
+labIO.observe($('#lab'));
+
+let lastT=performance.now();
+function labLoop(now){
+  requestAnimationFrame(labLoop);   /* AG-001: schedule FIRST — a draw error can never kill the loop */
+  const dt=Math.min(.05,(now-lastT)/1000);lastT=now;
+  try{
+    if(labVisible){
+      if(labRunning)updateLab(dt);
+      drawLab();
+    }
+  }catch(err){console.error('Arc Lab draw error:',err);}
+  updateAudio(labRunning,labVisible,lab.A,sim.flick);
+}
+requestAnimationFrame(labLoop);
+applyProcessUI();
+syncControls();
+
+/* AG-040: single-file offline download — fetch the clean source when served over http(s);
+   on file:// (fetch blocked) fall back to the pristine snapshot captured before any DOM mutation. */
+async function downloadOfflineManual(){
+  let html=null;
+  try{const res=await fetch(window.location.href);if(res.ok)html=await res.text();}catch(e){/* file:// — use snapshot */}
+  if(!html)html=CLEAN_SOURCE;
+  try{
+    const blob=new Blob([html],{type:'text/html'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;a.download='arcguide-v2026.1.html';
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast('Offline manual saved — one self-contained HTML file','ok');
+  }catch(e){toast('Download failed in this browser','cool');}
+}
+$('#btnOffline').addEventListener('click',downloadOfflineManual);
+$('#btnOfflineFoot').addEventListener('click',downloadOfflineManual);
+/* ============================================================
+   HERO CANVAS — embers + travelling seam glow
+============================================================ */
+const heroCanvas=$('#heroCanvas'),hctx=heroCanvas.getContext('2d');
+let HW=0,HH=0,hdpr=1,heroVisible=true;
+function sizeHero(){
+  const r=heroCanvas.getBoundingClientRect();
+  hdpr=Math.min(window.devicePixelRatio||1,1.5);
+  HW=Math.max(300,r.width);HH=Math.max(300,r.height);
+  heroCanvas.width=Math.round(HW*hdpr);heroCanvas.height=Math.round(HH*hdpr);
+  hctx.setTransform(hdpr,0,0,hdpr,0,0);
+}
+new ResizeObserver(sizeHero).observe(heroCanvas);sizeHero();
+const embers=[];
+const EMB_N=reduced?18:(innerWidth<700?36:70);
+for(let i=0;i<EMB_N;i++)embers.push({x:Math.random(),y:Math.random(),s:rnd(.6,2.2),v:rnd(8,30),sw:rnd(.4,1.6),ph:rnd(0,7),tw:rnd(1,3)});
+let heroT=0,lastHT=performance.now();
+const heroIO=new IntersectionObserver(es=>{es.forEach(e=>heroVisible=e.isIntersecting);},{threshold:.02});
+heroIO.observe($('#hero'));
+function heroLoop(now){
+  const dt=Math.min(.05,(now-lastHT)/1000);lastHT=now;
+  if(heroVisible){
+    heroT+=dt;
+    hctx.clearRect(0,0,HW,HH);
+    /* seam */
+    const sy=HH*.88;
+    const grad=hctx.createLinearGradient(0,sy-1,0,sy+1);
+    grad.addColorStop(0,'rgba(255,140,40,0)');grad.addColorStop(.5,'rgba(255,140,40,.35)');grad.addColorStop(1,'rgba(255,140,40,0)');
+    hctx.fillStyle=grad;hctx.fillRect(0,sy-2,HW,4);
+    const hx=(heroT*90)%(HW+240)-120;
+    hctx.save();hctx.globalCompositeOperation='lighter';
+    const hg=hctx.createRadialGradient(hx,sy,0,hx,sy,90);
+    hg.addColorStop(0,'rgba(255,200,120,.5)');hg.addColorStop(.4,'rgba(255,110,30,.2)');hg.addColorStop(1,'rgba(255,110,30,0)');
+    hctx.fillStyle=hg;hctx.beginPath();hctx.arc(hx,sy,90,0,7);hctx.fill();
+    /* embers */
+    embers.forEach(e=>{
+      e.y-=e.v*dt/HH;
+      if(e.y<-.03){e.y=1.03;e.x=Math.random();}
+      const x=e.x*HW+Math.sin(heroT*e.sw+e.ph)*22,y=e.y*HH;
+      const a=(.25+.55*Math.abs(Math.sin(heroT*e.tw+e.ph)))*clamp(e.y*1.4,0,1);
+      hctx.fillStyle=e.s>1.5?'rgba(255,170,70,'+a+')':'rgba(255,120,40,'+(a*.8)+')';
+      hctx.beginPath();hctx.arc(x,y,e.s,0,7);hctx.fill();
+    });
+    hctx.restore();
+  }
+  requestAnimationFrame(heroLoop);
+}
+requestAnimationFrame(heroLoop);
+
+/* AG-002: mute + suspend audio when the tab is hidden; reset clocks on return */
+document.addEventListener('visibilitychange',()=>{
+  const hidden=document.hidden;
+  if(audioReady&&audioCtx){
+    if(hidden){masterGain.gain.setTargetAtTime(0,audioCtx.currentTime,.05);audioCtx.suspend();}
+    else if(audioEnabled)audioCtx.resume();
+  }
+  lastT=performance.now();lastHT=performance.now();
+});
+
+/* ============================================================
+   CALCULATOR
+============================================================ */
+const calc={proc:'mig',mat:'mild',thk:3,wire:'1.0',joint:'butt',pos:'flat',unit:'mm'};
+function segBind(id,key,cb){
+  const box=document.getElementById(id);
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    box.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+    calc[key]=b.dataset.v;cb&&cb();renderCalc();
+  });
+}
+segBind('segProcess','proc',()=>{$('#wireField').style.display=(calc.proc==='mig'||calc.proc==='fcaw')?'':'none';});
+segBind('segMaterial','mat');segBind('segWire','wire');
+const thkInput=$('#calcThk');
+function thkLabel(){
+  $('#thkVal').textContent=calc.unit==='mm'?calc.thk.toFixed(1)+' mm':(calc.thk/25.4).toFixed(3)+'″';
+}
+thkInput.addEventListener('input',()=>{calc.thk=+thkInput.value;thkLabel();renderCalc();});
+$('#unitMini').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  calc.unit=b.dataset.u;
+  $('#unitMini').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});
+  thkLabel();
+});
+$('#calcJoint').addEventListener('change',e=>{calc.joint=e.target.value;renderCalc();});
+$('#calcPos').addEventListener('change',e=>{calc.pos=e.target.value;renderCalc();});
+
+function recommend(){
+  const T=calc.thk,posF={flat:1,horiz:.95,vert:.88,over:.85}[calc.pos];
+  const matF=calc.mat==='stainless'?.85:calc.mat==='aluminum'?(calc.proc==='tig'?1.3:1.2):1;
+  let base,amin,amax,rod='';
+  if(calc.proc==='mig'){base=35*T+25;amin=40;amax=320;}
+  else if(calc.proc==='fcaw'){base=(35*T+25)*1.08;amin=60;amax=350;}
+  else if(calc.proc==='tig'){base=40*T;amin=15;amax=300;}
+  else{
+    if(T<=2){base=75;rod='Ø2.5 mm';}
+    else if(T<=5){base=115;rod='Ø3.2 mm';}
+    else if(T<=8){base=165;rod='Ø4.0 mm';}
+    else{base=220;rod='Ø5.0 mm';}
+    amin=40;amax=300;
+  }
+  let A=clamp(base*posF*(calc.proc==='stick'?1:matF),amin,amax);
+  const aLo=Math.round(A*.9),aHi=Math.round(A*1.12);
+  let vLo,vHi,vMid;
+  if(calc.proc==='mig'||calc.proc==='fcaw'){vMid=14+.05*A;vLo=vMid-1.5;vHi=vMid+1.5;}
+  else if(calc.proc==='tig'){vMid=12.5;vLo=11;vHi=14;}
+  else{vMid=23.5;vLo=21;vHi=26;}
+  const k={'0.8':.055,'1.0':.034,'1.2':.026}[calc.wire];   /* AG-039: 1.0 mm ≈1.34 ipm/A → 133 A ≈4.5 m/min (178 ipm) */
+  const wfs=A*k;
+  let S;
+  if(calc.proc==='tig')S=clamp(200-A*.25,80,200);
+  else if(calc.proc==='stick')S=clamp(230-A*.18,120,260);
+  else S=clamp(420-A*.5,140,420);
+  S*=calc.pos==='vert'?.8:calc.pos==='over'?.85:1;
+  let gas,gasNote,pol,polNote,filler,fillerNote;
+  if(calc.proc==='mig'){
+    pol='DCEP';polNote='electrode positive';
+    if(calc.mat==='mild'){gas='C25';gasNote='75% Ar / 25% CO₂ · 12–16 L/min';filler='ER70S-6';fillerNote='copper-coated solid wire';}
+    else if(calc.mat==='stainless'){gas='Ar + 2% CO₂';gasNote='tri-mix optional · 10–14 L/min';filler='ER308L';fillerNote='low-carbon, matched to 304';}
+    else{gas='Pure Argon';gasNote='14–18 L/min · spool gun or push-pull';filler='ER4043';fillerNote='ER5356 for strength / anodize match';}
+  }else if(calc.proc==='tig'){
+    pol=calc.mat==='aluminum'?'AC':'DCEN';
+    polNote=calc.mat==='aluminum'?'65–70% EN balance · HF start':'tungsten negative · HF start';
+    gas='Pure Argon';gasNote=calc.mat==='aluminum'?'12–15 L/min · #7–8 cup':'8–12 L/min · gas lens #6–7';
+    filler=calc.mat==='mild'?'ER70S-2':calc.mat==='stainless'?'ER308L':'ER4043';
+    fillerNote=calc.mat==='aluminum'?'Ø2.4 mm · clean with SS brush':'2% lanthanated tungsten · 15° point';
+  }else if(calc.proc==='stick'){
+    pol='DCEP';polNote='per rod datasheet · most low-H rods DCEP';
+    gas='None';gasNote='flux coating shields the pool';
+    const SMAW={
+      mild:['E6010 + E7018','6010 root · 7018 fill/cap · '+rod],
+      stainless:['E308L-16','matched to 304 · E316L-16 for 316 · DCEP per rod'],
+      aluminum:['Not recommended','SMAW aluminum (E4043) is obsolete — use TIG or MIG']
+    };
+    filler=SMAW[calc.mat][0];fillerNote=SMAW[calc.mat][1];
+  }else{
+    pol='DCEN';polNote='self-shielded DCEN · dual-shield DCEP';
+    const FCAW={
+      mild:['E71T-1 / T-11','Ø1.2 mm tubular · drag 10–15°','Self-shielded','E71T-11 needs no gas · E71T-1 runs CO₂'],
+      stainless:['E308LT1-1/4','matched to 304 · E316LT1 for 316','CO₂ / Ar+CO₂','14–18 L/min · flat & horizontal best'],
+      aluminum:['Unavailable','no commercial aluminum flux-cored wire — switch to MIG or TIG','—','—']
+    };
+    const pick=FCAW[calc.mat];
+    filler=pick[0];fillerNote=pick[1];gas=pick[2];gasNote=pick[3];
+  }
+  let shadeMin;
+  if(calc.proc==='tig')shadeMin=A<150?8:10;
+  else if(calc.proc==='stick')shadeMin=A<60?7:A<160?8:A<250?10:11;
+  else shadeMin=A<60?7:A<100?8:A<150?9:A<200?10:A<250?11:A<300?12:13;
+  const shade='#'+Math.min(15,shadeMin+2)+' (min #'+shadeMin+')';
+  const ETA={mig:.8,fcaw:.82,stick:.8,tig:.6};   /* AG-042: FCAW η 0.82 per expansion plan — lab + calculator consistent */
+  const eta=ETA[calc.proc];
+  const arcEnergy=A*vMid*60/(S*1000);
+  const heat=arcEnergy*eta;   /* AG-010: net heat input = arc energy × process efficiency */
+  const htTarget=(0.05+0.15*T)*(calc.mat==='aluminum'?1.3:calc.mat==='stainless'?.8:1);
+  /* AG-038: GMAW transfer mode — spray only with ≥80% Ar AND above the globular→spray transition current */
+  let transfer='';
+  if(calc.proc==='mig'){
+    const arPct=calc.mat==='mild'?75:calc.mat==='stainless'?98:100;
+    const transCur={'0.8':150,'1.0':180,'1.2':220}[calc.wire];
+    transfer=(arPct>=80&&A>transCur)?'spray':'short-circuit';
+  }
+  const notes=[];
+  if(T>6)notes.push('Multi-pass territory: root + fill + cap. Keep interpass ≤ 150 °C on stainless, ≤ 250 °C on mild steel.');
+  if(T>=8&&calc.mat==='mild')notes.push('Consider 75–100 °C preheat on thick or restrained joints to slow the cooling rate.');
+  if(calc.joint==='butt'&&T>=4)notes.push('Bevel butt joints ≥ 4 mm: 60° included angle, ~1.5 mm root face, ~2 mm root gap.');
+  if(calc.joint==='fillet')notes.push('Fillet: 45° work angle, aim at the root, leg length ≈ thinner member. Watch for undercut on the vertical leg.');
+  if(calc.joint==='lap')notes.push('Lap: bias the arc 60/40 onto the bottom sheet and keep the top edge from melting back.');
+  if(calc.pos==='vert')notes.push('Vertical-up: drop 10–15% heat, short arc, triangle or Z weave — let the shelf freeze before moving on.');
+  if(calc.pos==='over')notes.push('Overhead: tight stringer, fast-freeze settings, weave no wider than 2× electrode Ø. Leather on top, not just below.');
+  if(calc.proc==='tig'&&calc.mat==='aluminum')notes.push('Al TIG: AC cleans the oxide — pre-clean with a dedicated stainless brush and acetone, and add filler hot and fast.');
+  if(calc.mat==='stainless')notes.push('Stainless: stringers only, low heat, back-purge for full-penetration roots. Straw tint = good; grey/blue = too hot.');
+  if(calc.proc==='stick')notes.push('Stick: strike like a match, arc length ≈ rod core Ø. Drag 10–15°; restart by back-stepping 10 mm over the crater.');
+  if(calc.proc==='mig'&&A>230&&calc.mat==='mild')notes.push('Above ~230 A with C25 (75% Ar) transfer is globular — fluid and spattery, keep it flat/horizontal. True spray needs ≥80% Ar.');
+  if(/Not recommended|Unavailable/.test(filler))notes.unshift('⚠ Unsupported process/material pairing — switch to TIG or MIG for this metal.');
+  return {aLo,aHi,vLo,vHi,vMid,S,wfs,gas,gasNote,pol,polNote,filler,fillerNote,shade,heat,arcEnergy,eta,htTarget,transfer,notes};
+}
+let lastRec=null;
+function renderCalc(){
+  const r=recommend();lastRec=r;
+  $('#outAmps').textContent=r.aLo+'–'+r.aHi+' A';
+  $('#outAmpsNote').textContent=calc.proc==='tig'?'≈ 1 A per 0.001″ of thickness':calc.proc==='stick'?'rod diameter matched':calc.proc==='mig'?'DCEP · '+r.transfer:'wire-feed driven current';
+  $('#outVolts').textContent=(calc.proc==='mig'||calc.proc==='fcaw')?r.vLo.toFixed(0)+'–'+r.vHi.toFixed(0)+' V':r.vLo.toFixed(0)+'–'+r.vHi.toFixed(0)+' V';
+  tween($('#outTravel'),Math.round(r.S),0);
+  $('#outTravelNote').textContent='≈ '+(r.S/25.4).toFixed(1)+' in/min';
+  $('#specWfs').classList.toggle('hidden',!(calc.proc==='mig'||calc.proc==='fcaw'));
+  tween($('#outWfs'),r.wfs,1);
+  $('#outWfsNote').textContent='≈ '+Math.round(r.wfs*39.37)+' ipm · Ø'+calc.wire+' mm';
+  $('#outGas').textContent=r.gas;$('#outGasNote').textContent=r.gasNote;
+  $('#outPol').textContent=r.pol;$('#outPolNote').textContent=r.polNote;
+  $('#outFiller').textContent=r.filler;$('#outFillerNote').textContent=r.fillerNote;
+  $('#outShade').textContent=r.shade;
+  tween($('#outHeat'),r.heat,2);
+  $('#outEta').textContent=r.eta;
+  $('#outHeatNote').textContent='arc energy '+r.arcEnergy.toFixed(2)+' · target ≈ '+r.htTarget.toFixed(2)+' for '+calc.thk.toFixed(1)+' mm';
+  const ul=$('#calcNotes');ul.innerHTML='';
+  r.notes.slice(0,4).forEach(n=>{const li=document.createElement('li');li.textContent=n;ul.appendChild(li);});
+  pulseAll($$('.spec'));
+}
+$('#btnCopy').addEventListener('click',()=>{
+  const r=lastRec||recommend();
+  const txt=['ArcGuide settings — '+calc.proc.toUpperCase()+' · '+calc.mat+' · '+calc.thk.toFixed(1)+' mm · '+calc.joint+' · '+calc.pos,
+    'Amps: '+r.aLo+'–'+r.aHi+' A','Volts: '+r.vLo.toFixed(0)+'–'+r.vHi.toFixed(0)+' V',
+    'Travel: '+Math.round(r.S)+' mm/min',
+    (calc.proc==='mig'||calc.proc==='fcaw')?'Wire feed: '+r.wfs.toFixed(1)+' m/min (Ø'+calc.wire+')':'',
+    'Gas: '+r.gas+' — '+r.gasNote,'Polarity: '+r.pol,'Filler: '+r.filler+' — '+r.fillerNote,
+    'Lens: '+r.shade,'Heat input: '+r.heat.toFixed(2)+' kJ/mm (η '+r.eta+') · arc energy '+r.arcEnergy.toFixed(2)+' kJ/mm'].filter(Boolean).join('\n');
+  function done(){toast('Settings copied to clipboard','ok');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback());}
+  else fallback();
+  function fallback(){
+    const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}catch(e){toast('Copy not available here','cool');}
+    ta.remove();
+  }
+});
+$('#btnSend').addEventListener('click',()=>{
+  const r=lastRec||recommend();
+  const p=calc.proc;
+  const state={proc:p,mat:calc.mat,T:clamp(Math.round(calc.thk*2)/2,1.5,12),
+    A:clamp(Math.round((r.aLo+r.aHi)/2),40,320),S:clamp(Math.round(r.S/5)*5,60,600)};
+  if(p==='mig'){state.V=clamp(Math.round(r.vMid*2)/2,12,36);state.G=14;state.dia=calc.wire;}
+  else if(p==='fcaw'){state.V=clamp(Math.round(r.vMid*2)/2,12,36);state.dia=calc.wire;
+    state.fcawVar=r.gas>0?'dual':'self';state.G=r.gas>0?clamp(r.gas,14,18):16;}
+  else if(p==='tig'){state.G=clamp(r.gas||8,0,25);state.dab=60;state.ang=15;}
+  else if(p==='stick'){state.arcLen=2.5;state.ang=20;state.rod=state.A<=90?'2.5':state.A<=150?'3.2':'4.0';}
+  applyLabState(state);   /* AG-041/042: same entry point as the diagnostic presets */
+  document.getElementById('lab').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  toast('Calculator settings loaded into the '+PROCESS_CONFIG[p].label+' simulator','ok');
+  if(state.T!==calc.thk)toast('Lab plate limited to '+state.T.toFixed(1)+' mm (job was '+calc.thk.toFixed(1)+' mm)','cool');
+});
+$$('.btn-load').forEach(b=>b.addEventListener('click',()=>{
+  calc.proc=b.dataset.proc;
+  $('#segProcess').querySelectorAll('button').forEach(x=>{const on=x.dataset.v===calc.proc;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+  $('#wireField').style.display=(calc.proc==='mig'||calc.proc==='fcaw')?'':'none';
+  renderCalc();
+  document.getElementById('calculator').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  toast(calc.proc.toUpperCase()+' baseline loaded — set your thickness','cool');
+}));
+$$('.seg button, .unit-mini button').forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('on')));
+thkLabel();renderCalc();
+
+/* ============================================================
+   JOINTS & POSITIONS
+============================================================ */
+const txt=(x,y,s,fill,anchor)=>'<text x="'+x+'" y="'+y+'" font-family="IBM Plex Mono,monospace" font-size="9" fill="'+(fill||'#94a2b4')+'" text-anchor="'+(anchor||'middle')+'">'+s+'</text>';
+const arcStar=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(r*1.6)+'" fill="url(#gArc)"/><path d="M'+x+' '+(y-r)+' l'+(r*.28)+' '+(r*.72)+' '+(r*.72)+' '+(r*.28)+' -'+(r*.72)+' '+(r*.28)+' -'+(r*.28)+' '+(r*.72)+' -'+(r*.28)+' -'+(r*.72)+' -'+(r*.72)+' -'+(r*.28)+' '+(r*.72)+' -'+(r*.28)+'Z" fill="#fff"/>';
+const torchDown=(x,y,rot)=>'<g transform="rotate('+(rot||0)+' '+x+' '+y+')"><rect x="'+(x-8)+'" y="'+(y-52)+'" width="16" height="30" rx="5" fill="#2b323d" stroke="#39434f"/><path d="M'+(x-7)+' '+(y-22)+' h14 l-3 16 h-8 Z" fill="#20262e" stroke="#39434f"/><line x1="'+x+'" y1="'+(y-6)+'" x2="'+x+'" y2="'+(y+4)+'" stroke="#e8a06a" stroke-width="2"/></g>';
+
+const joints={
+  butt:{name:'Butt',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="18" y="86" width="104" height="26" rx="2" fill="url(#gSteel)"/><rect x="138" y="86" width="104" height="26" rx="2" fill="url(#gSteel)"/>'+
+    '<path d="M112 86 L122 86 L122 112 L118 112 Z" fill="#2e343c"/><path d="M148 86 L138 86 L138 112 L142 112 Z" fill="#2e343c"/>'+
+    '<path d="M108 86 Q130 66 152 86 L146 92 Q130 80 114 92 Z" fill="url(#gMolten)"/>'+
+    '<path d="M112 84 Q130 70 148 84" stroke="#ffd98a" stroke-width="1.5" fill="none" opacity=".7"/>'+
+    '<line x1="122" y1="120" x2="138" y2="120" stroke="#4fc3ff" stroke-width="1"/><line x1="122" y1="116" x2="122" y2="124" stroke="#4fc3ff"/><line x1="138" y1="116" x2="138" y2="124" stroke="#4fc3ff"/>'+
+    txt(130,136,'2 mm root gap','#4fc3ff')+txt(70,74,'60° bevel ≥ 4 mm')+
+    '<path d="M112 86 L104 76 M148 86 L156 76" stroke="#59636e" stroke-width="1" stroke-dasharray="3 3"/></svg>',
+    desc:'Two members in the same plane — the strongest joint when fully penetrated, and the least forgiving of poor fit-up.',
+    chips:['≤3 mm: square edge','≥4 mm: 60° V-groove','1.5 mm root face','2 mm root gap','Back-gouge for CJP']},
+  lap:{name:'Lap',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="18" y="98" width="224" height="24" rx="2" fill="url(#gSteel)"/>'+
+    '<rect x="18" y="74" width="140" height="24" rx="2" fill="url(#gSteelV)"/>'+
+    '<path d="M158 74 L158 98 L186 98 Q170 92 164 80 Z" fill="url(#gMolten)"/>'+
+    '<path d="M158 76 L182 96" stroke="#ffd98a" stroke-width="1.4" opacity=".7"/>'+
+    txt(196,80,'fillet leg = t','#ffc857','start')+
+    '<line x1="20" y1="140" x2="156" y2="140" stroke="#59636e" stroke-dasharray="3 3"/>'+txt(88,152,'overlap ≥ 3× thickness')+'</svg>',
+    desc:'Overlapping sheets joined by fillets — forgiving fit-up, great for sheet metal, but a crevice that traps corrosion.',
+    chips:['Overlap ≥ 3× t','45° work angle','Bias arc to bottom sheet','Both sides for strength','Seal-weld crevices']},
+  tee:{name:'Tee',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="18" y="106" width="224" height="24" rx="2" fill="url(#gSteel)"/>'+
+    '<rect x="118" y="26" width="24" height="80" rx="2" fill="url(#gSteelV)"/>'+
+    '<path d="M118 106 L118 82 Q106 96 92 106 Z" fill="url(#gMolten)"/>'+
+    '<path d="M142 106 L142 82 Q154 96 168 106 Z" fill="url(#gMolten)"/>'+
+    '<path d="M116 86 Q106 98 96 104 M144 86 Q154 98 164 104" stroke="#ffd98a" stroke-width="1.3" fill="none" opacity=".7"/>'+
+    txt(60,72,'fillet both sides','#ffc857')+txt(200,72,'45° work angle','#4fc3ff')+
+    txt(130,150,'aim at the root — not the faces')+'</svg>',
+    desc:'One member perpendicular to another. The root is the whole game — aim there or bridge a cold, hollow fillet.',
+    chips:['45° work angle','10–15° travel angle','Leg ≈ thinner member','Root penetration first','Watch vertical-leg undercut']},
+  corner:{name:'Corner',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="60" y="40" width="24" height="90" rx="2" fill="url(#gSteelV)"/>'+
+    '<rect x="60" y="106" width="150" height="24" rx="2" fill="url(#gSteel)"/>'+
+    '<path d="M56 40 Q60 28 72 32 Q84 36 84 44 L84 52 Q70 42 56 48 Z" fill="url(#gMolten)"/>'+
+    '<path d="M84 106 L84 88 Q96 100 110 106 Z" fill="url(#gMolten)" opacity=".9"/>'+
+    txt(150,58,'open corner: weld inside','#ffc857','start')+
+    txt(150,74,'closed corner: cap outside','#4fc3ff','start')+
+    txt(135,150,'tack square — corners pull as they cool')+'</svg>',
+    desc:'Two members meeting at 90° to form an L. Common in frames and boxes; distortion control matters more than penetration.',
+    chips:['Tack &amp; clamp square','Alternate weld sides','Half-open: partial groove','Closed: thin cap wash','Backstep to fight pull']},
+  edge:{name:'Edge',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="96" y="52" width="26" height="78" rx="2" fill="url(#gSteelV)"/>'+
+    '<rect x="138" y="52" width="26" height="78" rx="2" fill="url(#gSteelV)"/>'+
+    '<path d="M96 52 Q113 38 130 52 Q147 38 164 52 L160 58 Q147 48 134 58 L126 58 Q113 48 100 58 Z" fill="url(#gMolten)"/>'+
+    '<line x1="122" y1="60" x2="138" y2="60" stroke="#4fc3ff"/><line x1="122" y1="56" x2="122" y2="64" stroke="#4fc3ff"/><line x1="138" y1="56" x2="138" y2="64" stroke="#4fc3ff"/>'+
+    txt(130,80,'1–2 mm gap','#4fc3ff')+
+    txt(130,150,'thin sheet only — shallow penetration')+'</svg>',
+    desc:'Parallel edges fused along their tops — a fast seal for thin sheet, but never a structural choice.',
+    chips:['Sheet metal ≤ 3 mm','Fast travel, low amps','No structural loads','Flanged edges preferred','Great for tanks &amp; ducts']}
+};
+const positions={
+  '1G':{name:'1G — Flat',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="30" y="100" width="200" height="22" rx="2" fill="url(#gSteel)"/>'+
+    '<path d="M70 100 q50 -12 110 0" stroke="url(#gMolten)" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+    torchDown(150,88,0)+arcStar(150,98,7)+
+    '<path d="M236 44 v28 m0 0 l-5 -8 m5 8 l5 -8" stroke="#ff4d4d" stroke-width="1.6" fill="none"/>'+txt(236,36,'gravity','#ff4d4d')+
+    txt(130,148,'gravity holds the pool in the joint')+'</svg>',
+    desc:'The pool sits in the joint like water in a trough — highest deposition, widest parameter window. Learn everything here first.',
+    chips:['Full rated current','Push or drag','Weave up to 3× Ø','Fastest position']},
+  '2G':{name:'2G — Horizontal',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="96" y="22" width="22" height="116" rx="2" fill="url(#gSteel)"/>'+
+    '<path d="M118 78 h58" stroke="url(#gMolten)" stroke-width="8" stroke-linecap="round"/>'+
+    '<g transform="rotate(-90 176 78)">'+torchDown(176,66,0)+'</g>'+arcStar(166,78,7)+
+    '<path d="M52 60 v28 m0 0 l-5 -8 m5 8 l5 -8" stroke="#ff4d4d" stroke-width="1.6" fill="none"/>'+txt(52,52,'gravity','#ff4d4d')+
+    txt(140,150,'shelf the bead — fight sag on the lower edge')+'</svg>',
+    desc:'Bead runs horizontally across a vertical plate. The pool wants to sag — build a shelf with a slight upward-tilted electrode.',
+    chips:['−5% current','10–15° up-tilt','Stringer or slight weave','Watch lower-edge undercut']},
+  '3G':{name:'3G — Vertical-up',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="96" y="18" width="22" height="122" rx="2" fill="url(#gSteel)"/>'+
+    '<path d="M118 122 v-72" stroke="url(#gMolten)" stroke-width="8" stroke-linecap="round"/>'+
+    '<path d="M118 44 l0 -14 m0 0 l-5 8 m5 -8 l5 8" stroke="#5ede7c" stroke-width="1.8" fill="none"/>'+
+    torchDown(158,62,-100)+arcStar(122,52,7)+
+    '<path d="M52 60 v28 m0 0 l-5 -8 m5 8 l5 -8" stroke="#ff4d4d" stroke-width="1.6" fill="none"/>'+txt(52,52,'gravity','#ff4d4d')+
+    txt(140,152,'triangle weave — freeze each shelf')+'</svg>',
+    desc:'Climbing the joint against gravity. Freeze each molten shelf before stepping up — the classic certification test position.',
+    chips:['−10–15% current','Triangle / Z weave','Pause at the toes','Vertical-down: thin sheet only']},
+  '4G':{name:'4G — Overhead',svg:'<svg viewBox="0 0 260 160">'+
+    '<rect x="30" y="34" width="200" height="22" rx="2" fill="url(#gSteel)"/>'+
+    '<path d="M70 56 q50 12 110 0" stroke="url(#gMolten)" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+    '<g transform="rotate(180 150 92)">'+torchDown(150,80,0)+'</g>'+arcStar(150,60,7)+
+    '<path d="M236 92 v28 m0 0 l-5 -8 m5 8 l5 -8" stroke="#ff4d4d" stroke-width="1.6" fill="none"/>'+txt(236,84,'gravity','#ff4d4d')+
+    txt(130,148,'short arc, fast freeze — sparks fall on you')+'</svg>',
+    desc:'The pool hangs above you and gravity pulls it out of the joint. Tight arc, fast-freeze parameters, full leathers — spatter rains down.',
+    chips:['−15% current','Tight stringer','Weave ≤ 2× Ø','Leathers &amp; cap mandatory']},
+  '5G':{name:'5G — Pipe horizontal',svg:'<svg viewBox="0 0 260 160">'+
+    '<circle cx="130" cy="80" r="46" fill="none" stroke="url(#gSteelV)" stroke-width="20"/>'+
+    '<circle cx="130" cy="80" r="46" fill="none" stroke="url(#gTint)" stroke-width="6" opacity=".9"/>'+
+    '<ellipse cx="130" cy="80" rx="18" ry="44" fill="#0d1015" opacity=".55"/>'+
+    arcStar(130,32,7)+torchDown(130,22,0)+
+    '<path d="M198 60 v28 m0 0 l-5 -8 m5 8 l5 -8" stroke="#ff4d4d" stroke-width="1.6" fill="none"/>'+txt(198,52,'gravity','#ff4d4d')+
+    '<path d="M84 116 a52 52 0 0 1 -8 -34" stroke="#5ede7c" stroke-width="1.6" fill="none"/><path d="M76 82 l-4 9 m4 -9 l8 3" stroke="#5ede7c" stroke-width="1.6" fill="none"/>'+
+    txt(130,152,'pipe fixed horizontal — weld all around')+'</svg>',
+    desc:'Pipe axis horizontal, pipe cannot rotate: one weld cycles through flat, vertical and overhead. The gateway to code pipe work.',
+    chips:['Root: uphill or downhill','6010 root / 7018 cap','Quarter the pipe','Keep arc length constant']},
+  '6G':{name:'6G — Pipe 45°',svg:'<svg viewBox="0 0 260 160">'+
+    '<g transform="rotate(-45 130 80)"><circle cx="130" cy="80" r="44" fill="none" stroke="url(#gSteelV)" stroke-width="19"/>'+
+    '<circle cx="130" cy="80" r="44" fill="none" stroke="url(#gTint)" stroke-width="5.5" opacity=".9"/>'+
+    '<ellipse cx="130" cy="80" rx="17" ry="42" fill="#0d1015" opacity=".55"/></g>'+
+    arcStar(162,48,7)+torchDown(172,38,20)+
+    '<path d="M214 66 v28 m0 0 l-5 -8 m5 8 l5 -8" stroke="#ff4d4d" stroke-width="1.6" fill="none"/>'+txt(214,58,'gravity','#ff4d4d')+
+    txt(130,152,'every position in one weld — the master test')+'</svg>',
+    desc:'Pipe fixed at 45°: every position appears twice around the joint. A passed 6G test qualifies pipe groove welds in all positions — within the code’s essential-variable limits.',
+    chips:['Qualifies pipe groove, all positions','Range limited by essential variables','Weld uphill, both halves','Constant travel &amp; angle']}
+};
+function buildTabs(container,keys,labels,onPick,initial){
+  const isJoint=container.id==='jointTabs';
+  const panelId=isJoint?'jointPanel':'posPanel',prefix=isJoint?'joint-tab-':'pos-tab-';
+  const panel=document.getElementById(panelId);
+  function select(k){
+    container.querySelectorAll('button').forEach(x=>{
+      const on=x.id===prefix+k;
+      x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    });
+    panel.setAttribute('aria-labelledby',prefix+k);
+    onPick(k);
+  }
+  keys.forEach((k,i)=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');
+    b.id=prefix+k;b.setAttribute('aria-controls',panelId);
+    b.textContent=labels?labels[k]:(isJoint?joints[k].name:positions[k].name);
+    b.setAttribute('aria-selected',k===initial);b.tabIndex=k===initial?0:-1;
+    b.addEventListener('click',()=>select(k));
+    container.appendChild(b);
+  });
+  container.addEventListener('keydown',e=>{   /* AG-018: APG roving focus */
+    const cur=keys.findIndex(k=>document.getElementById(prefix+k).getAttribute('aria-selected')==='true');
+    let next=null;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')next=(cur+1)%keys.length;
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp')next=(cur-1+keys.length)%keys.length;
+    else if(e.key==='Home')next=0;
+    else if(e.key==='End')next=keys.length-1;
+    if(next!==null){e.preventDefault();select(keys[next]);document.getElementById(prefix+keys[next]).focus();}
+  });
+}
+function renderJoint(k){
+  const j=joints[k];
+  const stage=$('#jointStage'),info=$('#jointInfo');
+  stage.innerHTML=j.svg;info.innerHTML='<h4>'+j.name+' joint</h4><p>'+j.desc+'</p><div class="jp-chips">'+j.chips.map(c=>'<span class="jchip">'+c+'</span>').join('')+'</div>';
+  stage.classList.remove('jp-fade');info.classList.remove('jp-fade');void stage.offsetWidth;
+  stage.classList.add('jp-fade');info.classList.add('jp-fade');
+}
+function renderPos(k){
+  const p=positions[k];
+  const stage=$('#posStage'),info=$('#posInfo');
+  stage.innerHTML=p.svg;info.innerHTML='<h4>'+p.name+'</h4><p>'+p.desc+'</p><div class="jp-chips">'+p.chips.map(c=>'<span class="jchip">'+c+'</span>').join('')+'</div>';
+  stage.classList.remove('jp-fade');info.classList.remove('jp-fade');void stage.offsetWidth;
+  stage.classList.add('jp-fade');info.classList.add('jp-fade');
+}
+buildTabs($('#jointTabs'),Object.keys(joints),null,renderJoint,'butt');
+buildTabs($('#posTabs'),Object.keys(positions),null,renderPos,'1G');
+renderJoint('butt');renderPos('1G');
+
+/* ============================================================
+   DEFECT CLINIC
+============================================================ */
+const dIcon={
+  porosity:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="12" width="22" height="8" rx="2" fill="#3d454f"/><path d="M4 12 q9 -7 18 0" fill="#b5793f"/><circle cx="9" cy="13" r="1.6" fill="#0b0d10"/><circle cx="14" cy="15" r="1.2" fill="#0b0d10"/><circle cx="18" cy="12.5" r="1.8" fill="#0b0d10"/></svg>',
+  undercut:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="13" width="22" height="7" rx="2" fill="#3d454f"/><path d="M5 13 q8 -8 16 0" fill="#b5793f"/><path d="M4 13 q2 2 4 0 M18 13 q2 2 4 0" stroke="#ff4d4d" stroke-width="1.6" fill="none"/></svg>',
+  spatter:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="14" width="22" height="6" rx="2" fill="#3d454f"/><path d="M7 14 q6 -6 12 0" fill="#b5793f"/><circle cx="4" cy="10" r="1.3" fill="#ff9e3d"/><circle cx="21" cy="8" r="1.1" fill="#ff9e3d"/><circle cx="17" cy="5" r="1.4" fill="#ff9e3d"/><circle cx="8" cy="5" r="1" fill="#ff9e3d"/><circle cx="23" cy="12" r="1" fill="#ff9e3d"/></svg>',
+  crack:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="13" width="22" height="7" rx="2" fill="#3d454f"/><path d="M4 13 q9 -7 18 0" fill="#b5793f"/><path d="M13 6 l-1.5 4 2.5 2 -2 4 1.5 4" stroke="#ff4d4d" stroke-width="1.5" fill="none"/></svg>',
+  fusion:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="13" width="22" height="7" rx="2" fill="#3d454f"/><path d="M7 13 q6 -9 12 0" fill="#8a94a2"/><line x1="7" y1="13" x2="19" y2="13" stroke="#ff4d4d" stroke-width="1.6" stroke-dasharray="2 2"/></svg>',
+  burn:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="13" width="22" height="7" rx="2" fill="#3d454f"/><path d="M4 13 q9 -7 18 0" fill="#b5793f"/><circle cx="13" cy="14" r="3.4" fill="#0b0d10"/><circle cx="13" cy="14" r="3.4" fill="none" stroke="#ff6b1a" stroke-width="1.3"/></svg>',
+  slag:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="13" width="22" height="7" rx="2" fill="#3d454f"/><path d="M4 13 q9 -7 18 0" fill="#b5793f"/><path d="M9 12 l3 2 -2 2 M16 11 l2 3 -3 1" stroke="#1a1410" stroke-width="1.8" fill="none"/></svg>',
+  hump:'<svg width="26" height="26" viewBox="0 0 26 26"><rect x="2" y="14" width="22" height="6" rx="2" fill="#3d454f"/><path d="M3 14 q3 -7 6 0 q3 -7 6 0 q3 -7 6 0" fill="#b5793f"/></svg>'
+};
+const SEVLABEL={high:'Critical',med:'Serious',low:'Cosmetic'};
+const defects=[
+  {n:'Porosity',sev:'high',icon:'porosity',blurb:'Gas bubbles trapped as the pool freezes',
+   causes:['Shielding gas too low, or drafts blowing it away','Damp flux / wet rod or wire','Oil, rust, paint or zinc on the joint','Nozzle spatter choking gas flow','Arc length too long (MIG voltage too high)'],
+   fixes:['Set 12–16 L/min; screen the arc from wind','Hold low-H rods at 120 °C; rebake damp E7018 at 260–300 °C for 1–2 h per datasheet (once only)','Grind to bright metal 25 mm each side + acetone','Clean nozzle, check diffuser, ream spatter','Shorten arc / drop 1–2 V, re-test on scrap']},
+  {n:'Undercut',sev:'high',icon:'undercut',blurb:'Groove melted into the toe, left unfilled',
+   causes:['Travel speed too high for the current','Amperage or voltage too hot','Wrong electrode angle at the toes','No pause at weave edges'],
+   fixes:['Slow down 10–20% or drop 10–15 A','Tilt work angle into the lagging edge','Pause briefly at each weave toe','Fill the crater — backstep at the stop']},
+  {n:'Excess spatter',sev:'low',icon:'spatter',blurb:'BBs of filler welded to everything',
+   causes:['Voltage out of the transfer window','Wrong polarity for the wire/rod','Damp or wrong flux type','Arc blow near ground clamp / corners'],
+   fixes:['Tune volts in 0.5 V steps until it fries bacon evenly','MIG = DCEP; self-shielded FCAW = DCEN','Store rods dry; match rod to position','Move the work clamp; wrap the lead; weld toward it']},
+  {n:'Cracks',sev:'high',icon:'crack',blurb:'The defect that fails structures',
+   causes:['Hydrogen: moisture, oil, damp low-hydrogen rods','Hard, fast cooling on high-carbon steel','Crater left unfilled at the stop','Restraint + wrong filler strength'],
+   fixes:['Preheat 75–150 °C; dry everything; use true low-H rods','Slow the cool — insulate, raise interpass temp','Fill craters: pause, backstep, or use crater-fill','Match filler to base metal; never quench a weld']},
+  {n:'Lack of fusion',sev:'high',icon:'fusion',blurb:'Bead sitting on cold parent metal',
+   causes:['Heat input too low for thickness','Arc riding the puddle instead of the root','Travel too slow — pool outruns the arc','Poor joint access / wrong angle'],
+   fixes:['Raise amps or slow travel toward the target kJ/mm','Keep the arc on the leading edge of the pool','Open the joint: bevel, gap, or smaller root face','Stringer first, weave only after fusion is proven']},
+  {n:'Burn-through',sev:'med',icon:'burn',blurb:'The pool falls out the back',
+   causes:['Heat input way over for thin material','Root gap too wide','Travel too slow at the root','Wire/rod too large for the sheet'],
+   fixes:['Drop 20–30% amps, speed up, stitch-weld thin sheet','Tighten fit-up ≤ 1.5 mm gap; use backing bar','Chill bars / copper backing pulls heat out','0.8 mm wire or Ø2.5 rod for sheet work']},
+  {n:'Slag inclusion',sev:'med',icon:'slag',blurb:'Flux trapped between passes',
+   causes:['Slag not cleaned between passes','Wrong rod angle letting slag run ahead','Groove too narrow for the rod','Overlap / convex bead trapping edges'],
+   fixes:['Wire-wheel + chipping hammer every pass, no exceptions','Drag 10–15° so arc force pushes slag back','Open groove angle or step down rod size','Flatten profile — grind convex toes before next pass']},
+  {n:'Humping / ropy bead',sev:'low',icon:'hump',blurb:'Speed bumps instead of even ripples',
+   causes:['Travel speed above the wetting limit','Arc length wandering with shaky hands','Wire feed / volts mismatch (MIG)'],
+   fixes:['Slow to ≤ 400 mm/min unless proven otherwise','Brace both hands; rest the nozzle or cup','Re-sync: set wire feed, then trim volts to sound','Aim for ripple pitch ≈ 1–2 × bead width']}
+];
+const defGrid=$('#defGrid');
+defects.forEach((d,i)=>{
+  const card=document.createElement('article');card.className='def-card rv';card.style.setProperty('--d',(i%2)*.08+'s');
+  const bodyId='def-body-'+i,headId='def-head-'+i;
+  card.innerHTML='<h3 class="def-h"><button class="def-head" id="'+headId+'" aria-expanded="false" aria-controls="'+bodyId+'">'+
+    '<span class="d-icon">'+dIcon[d.icon]+'</span>'+
+    '<span class="d-txt"><span class="d-name">'+d.n+'</span><span class="d-blurb">'+d.blurb+'</span></span>'+
+    '<span class="sev '+d.sev+'">'+SEVLABEL[d.sev]+'</span>'+
+    '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button></h3>'+
+    '<div class="def-body" id="'+bodyId+'" role="region" aria-labelledby="'+headId+'"><div class="def-body-in">'+
+    '<div class="causes"><h5>Likely causes</h5><ul>'+d.causes.map(c=>'<li>'+c+'</li>').join('')+'</ul></div>'+
+    '<div class="fixes"><h5>Fix list</h5><ul>'+d.fixes.map(f=>'<li>'+f+'</li>').join('')+'</ul></div></div></div>';
+  defGrid.appendChild(card);rev.observe(card);
+  const head=card.querySelector('.def-head'),body=card.querySelector('.def-body');
+  head.addEventListener('click',()=>{
+    const open=card.classList.toggle('open');
+    head.setAttribute('aria-expanded',open);
+    body.style.maxHeight=open?body.scrollHeight+'px':'0px';
+  });
+});
+function remeasureOpen(){$$('.def-card.open .def-body').forEach(b=>b.style.maxHeight=b.scrollHeight+'px');}
+window.addEventListener('resize',remeasureOpen);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(remeasureOpen);   /* AG-008 */
+const defRO=new ResizeObserver(remeasureOpen);
+$$('.def-card .def-body-in').forEach(el=>defRO.observe(el));
+const defSearch=$('#defSearch'),defClear=$('#defClear'),defCount=$('#defCount'),defEmpty=$('#defEmpty');
+function filterDefects(){
+  const q=defSearch.value.trim().toLowerCase();
+  let shown=0;
+  $$('.def-card').forEach(c=>{
+    const hit=!q||c.textContent.toLowerCase().includes(q);
+    c.classList.toggle('hide',!hit);if(hit)shown++;
+  });
+  defCount.textContent=shown+' / '+defects.length+' shown';
+  defClear.classList.toggle('show',!!q);
+  defEmpty.classList.toggle('show',shown===0);
+}
+defSearch.addEventListener('input',filterDefects);
+defClear.addEventListener('click',()=>{defSearch.value='';filterDefects();defSearch.focus();});
+$('#defReset').addEventListener('click',()=>{defSearch.value='';filterDefects();});
+
+/* ============================================================
+   PPE CHECKLIST
+============================================================ */
+const ppeItems=['Auto-darkening helmet, shade #10–13, no cracks in the shell','Safety glasses under the helmet — slag finds lifted visors','Flame-resistant jacket, buttoned to the collar','Gauntlet welding gloves, dry and unholed','Leather sleeves / apron for out-of-position work','No synthetics, cuffs or open pockets to catch spatter','Steel-toe boots, pants over the tops','Fume extraction on, or respirator for galvanized / stainless','Extinguisher within reach + 30-min fire watch planned'];
+const ppeList=$('#ppeList'),ppeArc=$('#ppeArc'),ppePct=$('#ppePct'),ppeStatus=$('#ppeStatus');
+let ppeState=[];
+try{ppeState=JSON.parse(localStorage.getItem('arcguide-ppe')||'[]');}catch(e){ppeState=[];}
+if(!Array.isArray(ppeState)||ppeState.length!==ppeItems.length)ppeState=ppeItems.map(()=>false);
+let ppeCelebrated=ppeState.every(Boolean);
+function renderPPE(){
+  const done=ppeState.filter(Boolean).length,pct=Math.round(done/ppeItems.length*100);
+  ppeArc.style.strokeDashoffset=188.5*(1-done/ppeItems.length);
+  ppeArc.style.stroke=done===ppeItems.length?'#5ede7c':done>=5?'#ffc857':'#ff9e3d';
+  ppePct.textContent=pct+'%';
+  ppeStatus.textContent=done+' / '+ppeItems.length+(done===ppeItems.length?' — arc-ready. Strike up.':' — gear up before you strike');
+  ppeStatus.classList.toggle('ready',done===ppeItems.length);
+}
+ppeItems.forEach((label,i)=>{
+  const el=document.createElement('label');el.className='ppe-item'+(ppeState[i]?' done':'');
+  el.innerHTML='<input type="checkbox" '+(ppeState[i]?'checked':'')+'><span class="ppe-box">✓</span><span>'+label+'</span>';
+  el.querySelector('input').addEventListener('change',e=>{
+    ppeState[i]=e.target.checked;el.classList.toggle('done',ppeState[i]);
+    try{localStorage.setItem('arcguide-ppe',JSON.stringify(ppeState));}catch(err){}
+    renderPPE();
+    const all=ppeState.every(Boolean);
+    if(all&&!ppeCelebrated){toast('Checklist complete — you are arc-ready. Eyes!','ok');ppeCelebrated=true;}
+    if(!all)ppeCelebrated=false;
+  });
+  ppeList.appendChild(el);
+});
+renderPPE();
+})();
+</script>
+</body>
+</html>
